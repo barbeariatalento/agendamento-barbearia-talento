@@ -70,7 +70,7 @@
 :root{--bg:#080d18;--side:#080c13;--panel:#101b2d;--line:#26354c;--text:#f6f8ff;--muted:#a4b1c7}
 body{background:var(--bg)}.sidebar{background:#080c13;border-right:1px solid #19283d}.sidebar .logo{letter-spacing:1px}.nav button{color:#b8c8db}.nav button.active,.nav button:hover{background:#0e332f;color:#5bdfb7}.nav button.active{border-left-color:#2dcaa0}.content{padding:20px 22px}.top{margin-bottom:13px}.panel{background:#10192a;border:1px solid #1c2b43}.kpis{margin:12px 0}.kpi{background:#14223a;border-color:#24344c}.kpi strong{font-size:23px}.agenda-toolbar{justify-content:center;background:#0e1728;padding:10px;border-radius:11px;gap:9px}.agenda-toolbar .field{width:195px}.agenda-toolbar input{background:#0c1423;border-color:#263b5b}.agenda-arrow{font-size:17px;min-width:40px}.schedule-scroll{background:#0d1930;border:1px solid #23354f;max-height:75vh;overflow:auto;scrollbar-color:#536a88 #111b2c}.schedule{grid-template-columns:6px repeat(var(--professional-count,4),minmax(220px,1fr));min-width:900px}.headcell{background:#202d43;border-bottom:2px solid #36587f;border-right:2px solid #152137;z-index:4}.headcell.prof-head{background:#202d43;min-height:72px;justify-content:flex-start;padding:11px 15px;gap:12px}.prof-head-details{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0}.prof-head-details strong{font-size:14px;overflow-wrap:anywhere}.prof-head-details small{font-size:11px;color:#b8c9de}.headcell.prof-head img,.headcell.prof-head .prof-initial{width:44px;height:44px;flex-shrink:0;border-color:#607fa5}.time-heading{display:flex;align-items:center;justify-content:center;font-size:12px}.timecol{background:#14223a;border-right:2px solid #1f304b}.time-label{font-size:10px;color:#a4b7d0;right:7px}.time-label.hour-label{font-size:12px;color:#f4f7ff;font-weight:800}.procol{background:repeating-linear-gradient(to bottom,#101d34 0,#101d34 47px,#2b3d57 47px,#2b3d57 48px);border-right:2px solid #273a58}.procol::after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,transparent 0,transparent 143px,#4a6184 143px,#4a6184 144px)}.free-slot{left:2px;right:2px;height:47px;z-index:1}.free-slot:hover,.free-slot:focus-visible{background:#125745;color:#eafff8;outline:1px solid #42c88b;z-index:3}.booking{z-index:5;left:5px;right:5px;background:#145746;border-left:4px solid #4fdf9d;border-radius:5px;padding:6px 7px;display:flex;flex-direction:column;gap:2px;box-shadow:0 2px 5px #0006}.booking.open-comanda{background:#88420f;border-left-color:#ff9a46}.booking strong{font-size:12px;line-height:1.2}.booking-service{font-size:11px;line-height:1.15}.booking small{color:#e5edff;font-size:10px}.booking-status{align-self:flex-start;background:#ffffff25;padding:2px 5px;border-radius:4px;font-size:10px;font-weight:700}.booking.cancel{background:#2a3040;border-left-color:#6b7180;opacity:.48}.schedule-hint{color:#9fc9bb}.btn{background:#d92536}.btn.alt{background:#27374f}.modal{background:#152238;border-color:#39506b}@media(max-width:850px){.schedule{grid-template-columns:6px repeat(var(--professional-count,4),minmax(205px,1fr));min-width:830px}}@media(max-width:600px){.schedule{grid-template-columns:6px repeat(var(--professional-count,4),205px);min-width:826px}.schedule-scroll{max-height:70vh}.headcell.prof-head{padding:8px}.agenda-toolbar{justify-content:flex-start}.agenda-toolbar .field{width:150px}.agenda-toolbar .muted{width:100%;font-size:12px}}
 </style><style>
-.cash-open-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.cash-new-card{background:#14223a;border:1px solid #293c58;border-radius:12px;padding:15px}.cash-new-card strong{font-size:23px;display:block;margin:8px 0}.cash-new-card label{margin:0}.cash-close-form{display:flex;align-items:end;gap:12px;flex-wrap:wrap}.cash-close-form>div{min-width:170px;flex:1}.cash-alert{color:#ffd69b}.cash-good{color:#87e7b4}
+.cash-alert{color:#ffd69b}
 
 /* Painel de desempenho — somente esta tela */
 .perf-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:11px;margin:15px 0}
@@ -110,7 +110,41 @@ main.content:has(> #view-agenda.active) {
 #view-agenda .headcell.prof-head {
   background: #38383d;
 }
-</style><style id="talento-mensalistas-style">.booking.mensalista{outline:2px solid #f4c66a;outline-offset:-2px}.mensalista-tag{display:inline-block;align-self:flex-start;background:#f4c66a;color:#211908;border-radius:5px;padding:3px 6px;font-size:10px;font-weight:900;line-height:1.3}.mensalista-detail{font-size:10px;color:#fff3ce;font-weight:700}.mensalista-panel{background:#342c20;border:1px solid #a67a30;border-radius:10px;padding:12px;margin:10px 0}.mensalista-panel strong{color:#ffdf93}.mensalista-panel p{margin:6px 0;color:#f2e5ce;font-size:13px}</style><style id="talento-payment-method-style">.booking-payment-method{display:inline-block;align-self:flex-start;background:#d9fbe6;color:#103d28;border-radius:4px;padding:2px 5px;font-size:10px;font-weight:900;line-height:1.2}.booking-payment-pending{display:inline-block;align-self:flex-start;background:#ffffff25;color:#fff;border-radius:4px;padding:2px 5px;font-size:10px;font-weight:800;line-height:1.2}</style><style id="talento-monday-style">.monday-controls{background:#17283c;border:1px solid #53718b;border-radius:12px;padding:14px;margin:12px 0}.monday-controls h3{margin:0 0 8px}.monday-list{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.monday-person{padding:10px;border:1px solid #405672;border-radius:9px;background:#0e1c30;min-width:155px}.monday-person label{display:flex;gap:7px;align-items:center;color:#fff}.monday-person input[type=checkbox]{width:auto}.monday-person input[type=time]{padding:6px}.monday-closed{background:#1c2434!important;opacity:.75}.monday-closed .free-slot{display:none}</style><style>@media print{.sidebar,.top,.toolbar,#reportPrint{display:none!important}.content{margin:0;padding:0}.view{display:none!important}#view-relatorios{display:block!important}body,.panel,.cash-stat{background:white!important;color:black!important}th,td,.notice{color:black!important}.cash-grid{grid-template-columns:repeat(4,1fr)}table{min-width:0}}</style></head><body>
+</style><style id="talento-mensalistas-style">.booking.mensalista{outline:2px solid #f4c66a;outline-offset:-2px}.mensalista-tag{display:inline-block;align-self:flex-start;background:#f4c66a;color:#211908;border-radius:5px;padding:3px 6px;font-size:10px;font-weight:900;line-height:1.3}.mensalista-detail{font-size:10px;color:#fff3ce;font-weight:700}.mensalista-panel{background:#342c20;border:1px solid #a67a30;border-radius:10px;padding:12px;margin:10px 0}.mensalista-panel strong{color:#ffdf93}.mensalista-panel p{margin:6px 0;color:#f2e5ce;font-size:13px}</style><style id="talento-payment-method-style">.booking-payment-method{display:inline-block;align-self:flex-start;background:#d9fbe6;color:#103d28;border-radius:4px;padding:2px 5px;font-size:10px;font-weight:900;line-height:1.2}.booking-payment-pending{display:inline-block;align-self:flex-start;background:#ffffff25;color:#fff;border-radius:4px;padding:2px 5px;font-size:10px;font-weight:800;line-height:1.2}</style><style id="talento-monday-style">.monday-controls{background:#17283c;border:1px solid #53718b;border-radius:12px;padding:14px;margin:12px 0}.monday-controls h3{margin:0 0 8px}.monday-list{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.monday-person{padding:10px;border:1px solid #405672;border-radius:9px;background:#0e1c30;min-width:155px}.monday-person label{display:flex;gap:7px;align-items:center;color:#fff}.monday-person input[type=checkbox]{width:auto}.monday-person input[type=time]{padding:6px}.monday-closed{background:#1c2434!important;opacity:.75}.monday-closed .free-slot{display:none}</style><style>@media print{.sidebar,.top,.toolbar,#reportPrint{display:none!important}.content{margin:0;padding:0}.view{display:none!important}#view-relatorios{display:block!important}body,.panel,.cash-stat{background:white!important;color:black!important}th,td,.notice{color:black!important}.cash-grid{grid-template-columns:repeat(4,1fr)}table{min-width:0}}</style><style id="talento-caixa-simples">
+#view-caixa .cash-dashboard { max-width: 58rem; }
+#view-caixa .cash-day-toolbar { gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+#view-caixa .cash-overview, #view-caixa .cash-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+#view-caixa .cash-overview .cash-stat { padding: 14px 12px; }
+#view-caixa .cash-overview strong { font-size: clamp(1.125rem, 4.7vw, 1.75rem); overflow-wrap: anywhere; }
+#view-caixa .cash-actions .btn { min-height: 46px; padding-inline: 8px; }
+#view-caixa .cash-disclosure { margin-top: 16px; border-top: 1px solid var(--line); }
+#view-caixa .cash-disclosure summary { padding: 12px 0; cursor: pointer; }
+#view-caixa .cash-feedback:empty { display: none; }
+#view-caixa .cash-dialog {
+  width: min(28rem, calc(100% - 28px));
+  max-height: calc(100% - 28px);
+  overflow: auto;
+  margin: auto;
+  padding: 20px;
+  color: var(--text);
+  background: var(--side);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+#view-caixa .cash-dialog::backdrop { background: #080c13b8; }
+#view-caixa .cash-dialog h2 { margin: 0 0 14px; }
+#view-caixa .cash-out-fields, #view-caixa .cash-step:not([hidden]) { display: grid; gap: 10px; }
+#view-caixa .cash-step label, #view-caixa .cash-step p { margin: 0; }
+#view-caixa .cash-dialog [data-cash-dismiss] { margin-top: 12px; }
+#view-caixa .cash-breakdown { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin: 0 0 8px; }
+#view-caixa .cash-breakdown dd { margin: 0; text-align: right; font-weight: 700; }
+#view-caixa .cash-dialog input, #view-caixa .cash-dialog select { font-size: 16px; }
+</style>
+</head><body>
 <div id="loginWrap" class="login-wrap"><div class="login-card"><div class="logo">✂ BARBEARIA <span>TALENTO</span></div><p class="muted">Acesso administrativo</p><form id="loginForm"><div><label for="email">E-mail</label><input id="email" type="email" autocomplete="username" required></div><div><label for="senha">Senha</label><input id="senha" type="password" autocomplete="current-password" required></div><button class="btn" type="submit">Entrar no painel</button></form><p id="loginMsg" class="error" role="alert"></p></div></div>
 <div id="app" class="app"><div id="mobileShade" class="mobile-shade"></div><aside class="sidebar"><div class="logo">✂ <span>TALENTO</span></div><nav class="nav" aria-label="Menu"><button data-view="inicio">⌂ &nbsp; Início</button><button data-view="agenda" class="active">▦ &nbsp; Agenda</button><button data-view="servicos">✂ &nbsp; Serviços e preços</button><button data-view="profissionais">♟ &nbsp; Profissionais</button><button data-view="clientes">♧ &nbsp; Clientes</button><button data-view="caixa">▣ &nbsp; Caixa</button><button data-view="relatorios">▥ &nbsp; Relatórios</button><button data-view="lembretes">♧ &nbsp; Lembretes</button><button data-view="gestao">▤ &nbsp; Gestão da agenda</button><button data-view="pacotes">▣ &nbsp; Pacotes de clientes</button><button data-view="produtos">▧ &nbsp; Produtos</button><button data-view="financeiro">＄ &nbsp; Financeiro</button><button data-view="comissoes">% &nbsp; Comissões</button><button data-view="desempenho">▥ &nbsp; Desempenho da equipe</button></nav><div class="sidefoot"><p class="muted" style="font-size:12px">Administrador</p><button id="sair" class="btn alt" style="width:100%">Sair</button></div></aside><main class="content"><header class="top"><div class="mobile-top-title"><button type="button" id="mobileMenuButton" class="mobilemenu" aria-label="Abrir menu" aria-expanded="false">☰</button><div><h1 id="pageTitle">Agenda</h1><p class="muted">Barbearia Talento • Gestão de agendamentos</p></div></div><div class="actions"><button class="btn alt" id="refresh">↻ Atualizar</button><button class="btn" id="novo">+ Novo agendamento</button></div></header><p id="status" class="notice" role="status"></p>
 <section id="view-inicio" class="view"><div class="kpis" id="kpisInicio"></div><div class="panel"><h2>Visão geral</h2><p class="muted">Acompanhe os agendamentos e acesse as outras áreas pelo menu lateral.</p><button class="btn" data-go="agenda">Ver agenda completa</button></div></section>
@@ -118,7 +152,61 @@ main.content:has(> #view-agenda.active) {
 <section id="view-servicos" class="view"><div class="panel"><h2>✂ Serviços e preços</h2><p class="service-note" id="serviceInfo">Cadastre e edite os serviços. O preço depende da coluna de preços no Supabase.</p><form id="serviceForm" class="service-form"><div class="service-name"><label for="serviceName">Nome do serviço</label><input id="serviceName" maxlength="100" required placeholder="Ex.: Corte masculino"></div><div><label for="serviceDuration">Duração (min)</label><input id="serviceDuration" type="number" min="5" max="480" required value="40"></div><div><label for="servicePrice">Preço (R$)</label><input id="servicePrice" type="number" min="0" step="0.01" placeholder="0,00" disabled></div><button id="serviceSave" class="btn" type="submit">Salvar serviço</button></form><button id="serviceCancelEdit" class="btn alt" type="button" style="display:none;margin-bottom:12px">Cancelar edição</button><p class="notice" id="serviceMessage" role="status"></p><div id="serviceList" class="service-list"></div></div></section>
 <section id="view-profissionais" class="view"><div class="panel"><h2>Profissionais</h2><div id="profCards" class="cards"></div><div id="hoursPanel" class="hours-panel" style="display:none"><h3 id="hoursTitle">Horários fixos</h3><p class="notice">Configure a semana deste profissional. Deixe o dia desmarcado para folga. A pausa é opcional: escolha a hora de início e de término. Durante a pausa, clientes não podem agendar pelo site, mas a equipe pode fazer encaixes manuais.</p><div class="hours-scroll"><div class="hours-table"><div class="hours-row hours-heading"><span>Dia</span><span>Trabalha</span><span>Entrada</span><span>Saída</span><span>Pausa início</span><span>Pausa fim</span></div><div id="hoursRows"></div></div></div><div class="hours-actions"><button type="button" class="btn" id="hoursSave">Salvar horários</button><button type="button" class="btn alt" id="hoursClose">Fechar</button><span class="notice" id="hoursMessage" role="status"></span></div></div></div></section>
 <section id="view-clientes" class="view"><div class="panel"><h2>Clientes atendidos/agendados</h2><p class="notice">Lista obtida dos agendamentos disponíveis para o administrador.</p><div class="toolbar" style="margin:16px 0"><div style="flex:1;min-width:160px;max-width:520px"><label for="clientesPesquisa">Pesquisar cliente</label><input id="clientesPesquisa" type="search" placeholder="Digite o nome ou telefone..." autocomplete="off"></div><button type="button" class="btn alt" id="clientesLimpar">Limpar</button></div><p class="notice" id="clientesContagem" role="status" aria-live="polite"></p><div class="table-wrap"><table><thead><tr><th>Cliente</th><th>Telefone</th><th>Último agendamento</th><th>Ação</th></tr></thead><tbody id="clientesBody"></tbody></table></div></div></section>
-<section id="view-caixa" class="view"><div class="panel"><h2>💰 Caixa diário</h2><div class="toolbar"><div class="field"><label for="cashDate">Data do caixa</label><input type="date" id="cashDate"></div><button type="button" class="btn alt" id="cashToday">Hoje</button><button type="button" class="btn alt" id="cashRefresh">Atualizar</button></div><p class="cash-hint">Os pagamentos são recebidos clicando no cliente na Agenda. Vales são registrados aqui e aparecem como desconto sugerido na aba Comissões.</p><div class="panel" style="background:#111d31"><h3>🔓 Abertura e fechamento de caixa</h3><p class="notice">O dinheiro inicial não é faturamento. O saldo esperado considera apenas movimentos em dinheiro; lançamentos sem forma de pagamento ficam pendentes de classificação.</p><div id="cashOpenStatus" class="notice"></div><div class="cash-close-form"><div><label for="cashOpening">Dinheiro inicial (R$)</label><input id="cashOpening" type="number" min="0" step="0.01" value="0"></div><button type="button" class="btn alt" id="cashOpenButton">Abrir caixa</button><div><label for="cashCounted">Dinheiro contado no fechamento (R$)</label><input id="cashCounted" type="number" min="0" step="0.01"></div><button type="button" class="btn" id="cashCloseButton">Fechar caixa</button></div><div class="cash-open-grid" id="cashNewSummary" style="margin-top:14px"></div><p id="cashCloseMsg" class="notice" role="status"></p></div><div class="cash-grid" id="cashSummary"></div><h3>Registrar vale ou despesa</h3><form id="cashForm" class="cash-form"><div><label for="cashType">Tipo</label><select id="cashType"><option value="vale">Vale / retirada de barbeiro</option><option value="despesa">Despesa da barbearia</option></select></div><div id="cashProfField"><label for="cashProf">Profissional</label><select id="cashProf" required></select></div><div><label for="cashValue">Valor (R$)</label><input id="cashValue" type="number" min="0.01" step="0.01" required></div><div><label for="cashOutMethod">Saída por</label><select id="cashOutMethod"><option value="dinheiro">Dinheiro</option><option value="pix">Pix</option><option value="debito">Débito</option><option value="credito">Crédito</option></select></div><div><label for="cashDescription">Descrição</label><input id="cashDescription" maxlength="180" placeholder="Ex.: Adiantamento" required></div><button class="btn" type="submit" id="cashSave">Salvar lançamento</button></form><p id="cashMsg" class="notice" role="status"></p><h3>Movimentações do dia</h3><div class="table-wrap"><table class="cash-table"><thead><tr><th>Horário</th><th>Tipo</th><th>Descrição / profissional</th><th>Forma</th><th>Valor</th><th>Ação</th></tr></thead><tbody id="cashRows"></tbody></table></div></div></section>
+<section id="view-caixa" class="view">
+  <div class="panel cash-dashboard">
+    <div class="toolbar cash-day-toolbar">
+      <div class="field"><label for="cashDate">Data do caixa</label><input type="date" id="cashDate"></div>
+      <button type="button" class="btn alt" id="cashToday">Hoje</button>
+      <button type="button" class="btn alt" id="cashRefresh">Atualizar</button>
+    </div>
+    <div class="cash-overview">
+      <div class="cash-stat"><span>Quanto entrou</span><strong id="cashIncome">—</strong></div>
+      <div class="cash-stat"><span>Quanto deve ter em dinheiro</span><strong id="cashExpected">—</strong></div>
+    </div>
+    <p id="cashOpenStatus" class="notice" role="status"></p>
+    <p id="cashLoadMsg" class="notice cash-feedback" role="status"></p>
+    <p id="cashActionMsg" class="notice cash-feedback" role="status"></p>
+    <p id="cashWarning" class="cash-alert cash-feedback" role="status"></p>
+    <div class="cash-actions">
+      <button type="button" class="btn alt" id="cashOutButton" aria-haspopup="dialog">Registrar saída</button>
+      <button type="button" class="btn" id="cashFlowButton" aria-haspopup="dialog" disabled>Fechar caixa</button>
+    </div>
+    <details class="cash-disclosure">
+      <summary>Ver detalhes do dia</summary>
+      <div class="cash-grid" id="cashSummary"></div>
+      <h3>Movimentações do dia</h3>
+      <div class="table-wrap"><table class="cash-table"><thead><tr><th>Horário</th><th>Tipo</th><th>Descrição / profissional</th><th>Forma</th><th>Valor</th><th>Ação</th></tr></thead><tbody id="cashRows"></tbody></table></div>
+    </details>
+  </div>
+  <dialog id="cashOutDialog" class="cash-dialog" aria-labelledby="cashOutTitle">
+    <h2 id="cashOutTitle">Registrar saída de hoje</h2>
+    <form id="cashForm" class="cash-out-fields"><div><label for="cashType">Tipo</label><select id="cashType"><option value="vale">Vale de barbeiro</option><option value="despesa">Despesa da barbearia</option></select></div><div id="cashProfField"><label for="cashProf">Profissional</label><select id="cashProf" required></select></div><div><label for="cashValue">Valor (R$)</label><input id="cashValue" type="number" min="0.01" step="0.01" required></div><div><label for="cashOutMethod">Saída por</label><select id="cashOutMethod"><option value="dinheiro">Dinheiro</option><option value="pix">Pix</option><option value="debito">Débito</option><option value="credito">Crédito</option></select></div><div><label for="cashDescription">Descrição</label><input id="cashDescription" maxlength="180" placeholder="Ex.: Adiantamento" required></div><button class="btn" type="submit" id="cashSave">Salvar saída</button></form>
+    <p id="cashMsg" class="notice cash-feedback" role="status"></p>
+    <button type="button" class="btn alt" data-cash-dismiss>Voltar</button>
+  </dialog>
+  <dialog id="cashSessionDialog" class="cash-dialog" aria-labelledby="cashSessionTitle">
+    <h2 id="cashSessionTitle">Fechar caixa</h2>
+    <div id="cashOpeningStep" class="cash-step" hidden>
+      <p class="notice">Informe quanto há na gaveta no início do dia.</p>
+      <label for="cashOpening">Dinheiro inicial (R$)</label>
+      <input id="cashOpening" type="number" min="0" step="0.01" value="0">
+      <button type="button" class="btn" id="cashOpenButton" disabled>Abrir caixa</button>
+    </div>
+    <div id="cashClosingStep" class="cash-step" hidden>
+      <p class="notice">Dinheiro esperado na gaveta <strong id="cashClosingExpected">—</strong></p>
+      <label for="cashCounted">Quanto você contou em dinheiro? (R$)</label>
+      <input id="cashCounted" type="number" min="0" step="0.01" placeholder="0,00">
+      <button type="button" class="btn" id="cashCloseButton" disabled>Confirmar fechamento</button>
+    </div>
+    <div id="cashClosingReceipt" hidden></div>
+    <details class="cash-disclosure" id="cashCalculation" hidden>
+      <summary>Como o dinheiro foi calculado</summary>
+      <dl id="cashNewSummary" class="cash-breakdown"></dl>
+    </details>
+    <p id="cashCloseMsg" class="notice cash-feedback" role="status"></p>
+    <button type="button" class="btn alt" data-cash-dismiss>Voltar</button>
+  </dialog>
+</section>
 <section id="view-relatorios" class="view"><div class="panel"><h2>📊 Relatórios personalizados</h2><p class="notice">Consulte recebimentos confirmados por período. Estornos não entram nos totais.</p><div class="toolbar"><div class="field"><label for="reportStart">Data inicial</label><input id="reportStart" type="date"></div><div class="field"><label for="reportEnd">Data final</label><input id="reportEnd" type="date"></div><div class="field"><label for="reportProfessional">Profissional</label><select id="reportProfessional"><option value="todos">Toda a equipe</option></select></div><button type="button" class="btn" id="reportRun">Consultar relatório</button><button type="button" class="btn alt" id="reportPrint">Imprimir / PDF</button></div><p id="reportMessage" class="notice" role="status"></p><div class="cash-grid" id="reportSummary"></div><h3>💈 Faturamento por profissional</h3><div class="table-wrap"><table><thead><tr><th>Profissional</th><th>Serviços (R$)</th><th>Produtos (R$)</th><th>Total (R$)</th></tr></thead><tbody id="reportPeople"></tbody></table></div><h3>✨ Serviços extras vendidos</h3><div class="table-wrap"><table><thead><tr><th>Serviço extra</th><th>Profissional</th><th>Quantidade</th><th>Valor (R$)</th></tr></thead><tbody id="reportExtras"></tbody></table></div><h3>📦 Produtos vendidos</h3><p class="notice">Os valores são calculados a partir dos registros de comissões. O detalhamento por nome e quantidade de produto depende da tabela de itens vendidos no Supabase.</p><div class="table-wrap"><table><thead><tr><th>Profissional</th><th>Valor de produtos vendidos</th></tr></thead><tbody id="reportProducts"></tbody></table></div></div></section>
 <section id="view-lembretes" class="view"><div class="panel"><h2>🔔 Lembretes de agendamento</h2><p class="notice">Confirmações e lembretes por WhatsApp sem custo de integração. Clique em Enviar para abrir o WhatsApp com a mensagem pronta e depois toque em enviar. Esta página não envia mensagens automaticamente.</p><div class="toolbar"><button type="button" class="btn alt" id="reminderRefresh">↻ Atualizar lembretes</button></div><p id="reminderStatus" class="notice" role="status"></p><h3>⏰ Horários começando em até 1 hora</h3><div id="reminderSoon" class="service-list"></div><h3>📅 Próximos agendamentos (48 horas)</h3><div id="reminderNext" class="service-list"></div></div></section>
 <section id="view-gestao" class="view"><div class="panel"><h2>🗓 Gestão da agenda</h2><p class="notice">Bloqueios sincronizados com a agenda dos colaboradores.</p><form id="blockForm" class="cash-form"><div><label>Profissional</label><select id="blockProf" required></select></div><div><label>Início</label><input id="blockStart" type="datetime-local" required></div><div><label>Fim</label><input id="blockEnd" type="datetime-local" required></div><div><label>Motivo</label><input id="blockReason" maxlength="120" placeholder="Folga, almoço, compromisso"></div><button class="btn" type="submit">Bloquear horário</button></form><p id="blockMsg" class="notice"></p><h3>Bloqueios do dia da agenda</h3><div class="table-wrap"><table><thead><tr><th>Profissional</th><th>Início</th><th>Fim</th><th>Motivo</th><th>Ação</th></tr></thead><tbody id="blockRows"></tbody></table></div></div></section>
@@ -575,15 +663,38 @@ $('paymentForm').addEventListener('submit',async e=>{
  if(extras.length){const extraRows=extras.map(x=>({agendamento_id:b.id,profissional_id:b.profissional_id,servico_id:x.servico_id,quantidade:x.quantidade,valor_unitario:x.valor_unitario}));const saved=await db.from('talento_extras').insert(extraRows);if(saved.error)alert('Pagamento confirmado, mas os extras NÃO foram registrados: '+saved.error.message+'. Não receba novamente. Registre os extras manualmente após corrigir a permissão.')}closePayment();await loadAgenda();
 });
 function localDayRange(day){return {start:day+'T00:00:00-03:00',end:day+'T23:59:59.999-03:00'}}
+let cashLoadVersion=0;
+let cashSelectedDay='';
 async function loadCash(){
- const day=$('cashDate').value||today();$('cashDate').value=day;const range=localDayRange(day);
+ const version=++cashLoadVersion;
+ const day=$('cashDate').value||today();
+ $('cashDate').value=day;
+ if(cashSelectedDay!==day){
+  $('cashOpening').value='0';
+  $('cashCounted').value='';
+  $('cashActionMsg').textContent='';
+  cashSelectedDay=day;
+ }
+ $('cashFlowButton').disabled=true;
+ $('cashIncome').textContent='—';
+ $('cashExpected').textContent='—';
+ $('cashWarning').textContent='';
+ $('cashOpenStatus').textContent='';
+ $('cashLoadMsg').textContent='Carregando caixa…';
+ $('cashSummary').replaceChildren();
+ $('cashRows').replaceChildren();
+ const range=localDayRange(day);
  const {data,error}=await db.from('caixa_movimentos').select('id,criado_em,tipo,agendamento_id,profissional_id,valor,forma,descricao,estornado').gte('criado_em',range.start).lte('criado_em',range.end).order('criado_em',{ascending:false});
- if(error){$('cashMsg').textContent='Erro ao carregar caixa: '+error.message;return}
- $('cashMsg').textContent='';const records=data||[],active=records.filter(x=>!x.estornado);
+ if(version!==cashLoadVersion)return;
+ if(error){$('cashLoadMsg').textContent='Erro ao carregar caixa: '+error.message;return}
+ $('cashLoadMsg').textContent='';
+ const records=data||[],active=records.filter(x=>!x.estornado);
  const sum=type=>active.filter(x=>x.tipo===type).reduce((v,x)=>v+Number(x.valor),0);
  const payments=sum('pagamento'),expenses=sum('despesa'),advances=sum('vale');
+ $('cashIncome').textContent=brl(payments);
  const renderSummary=(id)=>{const target=$(id);target.replaceChildren();for(const [name,val] of [['Recebimentos',payments],['Despesas',expenses],['Vales / retiradas',advances],['Saldo do dia',payments-expenses-advances]]){const item=document.createElement('div');item.className='cash-stat';const label=document.createElement('span');label.textContent=name;const strong=document.createElement('strong');strong.textContent=brl(val);item.append(label,strong);target.append(item)}for(const method of ['dinheiro','pix','pix_maquina','debito','credito']){const item=document.createElement('div');item.className='cash-stat';const label=document.createElement('span');label.textContent=({dinheiro:'Dinheiro',pix:'Pix transferência',pix_maquina:'Pix máquina',debito:'Débito',credito:'Crédito'})[method];const strong=document.createElement('strong');strong.textContent=brl(active.filter(x=>x.tipo==='pagamento'&&x.forma===method).reduce((v,x)=>v+Number(x.valor),0));item.append(label,strong);target.append(item)}};
- renderSummary('cashSummary');if($('financeSummary'))renderSummary('financeSummary');await loadCashOpening(day,active);
+ renderSummary('cashSummary');if($('financeSummary'))renderSummary('financeSummary');await loadCashOpening(day,active,version);
+ if(version!==cashLoadVersion)return;
  const body=$('cashRows');body.replaceChildren();if(!active.length){body.append(row(['Nenhum lançamento nesta data.','','','','','']));return}
  for(const item of active){const prof=state.professionals.find(p=>String(p.id)===String(item.profissional_id));const tr=row([localTime(item.criado_em),({pagamento:'Recebimento',vale:'Vale',despesa:'Despesa'})[item.tipo]+(item.estornado?' (estornado)':''),item.descricao+(prof?' — '+prof.nome:''),({pix:'Pix transferência',pix_maquina:'Pix máquina',dinheiro:'Dinheiro',debito:'Débito',credito:'Crédito'})[item.forma]||'—',(item.tipo==='pagamento'?'+ ':'− ')+brl(item.valor),'']);
  if(!item.estornado){const btn=document.createElement('button');btn.className='btn alt';btn.textContent='Estornar';btn.addEventListener('click',async()=>{if(!confirm('Estornar este lançamento? Ele ficará no histórico, mas sairá dos totais.'))return;btn.disabled=true;const {error}=await db.rpc('estornar_com_produtos',{p_movimento_id:item.id});if(error){alert('Erro ao estornar: '+error.message);btn.disabled=false;return}await loadCash();await loadPaymentMarks();renderAgenda(timeBounds(state.date))});tr.lastChild.append(btn)}body.append(tr)}
@@ -600,66 +711,137 @@ $('cashForm').addEventListener('submit',async e=>{
  const btn=$('cashSave');btn.disabled=true;$('cashMsg').textContent='Salvando...';
  const {error}=await db.from('caixa_movimentos').insert({tipo,valor,profissional_id,descricao:$('cashDescription').value.trim(),forma:$('cashOutMethod').value});
  btn.disabled=false;if(error){$('cashMsg').textContent='Erro ao salvar: '+error.message;return}
- $('cashForm').reset();updateCashType();$('cashDate').value=today();await loadCash();$('cashMsg').textContent='Lançamento salvo! Vale ou despesa em dinheiro já abatido do dinheiro esperado no fechamento. Pix não altera o dinheiro físico.';
+ $('cashForm').reset();updateCashType();$('cashOutDialog').close();$('cashDate').value=today();
+ await loadCash();
+ if($('cashDate').value===today())$('cashActionMsg').textContent='Saída registrada.';
 });
 const originalFillCashProf=fillComissoes;
 fillComissoes=function(){originalFillCashProf();const select=$('cashProf');select.replaceChildren(new Option('Selecione',''));state.professionals.forEach(p=>select.add(new Option(p.nome,p.id)))};
 
 
-// Fechamento: leitura do caixa sem misturar dinheiro, Pix e cartões.
 let currentCashSession=null;
-function cashCard(label,value,detail=''){
- const e=document.createElement('div');e.className='cash-new-card';const l=document.createElement('label');l.textContent=label;
- const v=document.createElement('strong');v.textContent=value;const d=document.createElement('small');d.className='muted';d.textContent=detail;e.append(l,v,d);return e;
+let cashSessionBusy=false;
+function cashReceiptLine(target,label,value){
+ const term=document.createElement('dt');
+ term.textContent=label;
+ const amount=document.createElement('dd');
+ amount.textContent=brl(value);
+ target.append(term,amount);
 }
-async function loadCashOpening(day,active){
- const target=$('cashNewSummary');target.replaceChildren();$('cashCloseMsg').textContent='';
+$('cashOutButton').addEventListener('click',()=>{
+ $('cashMsg').textContent='';
+ $('cashOutDialog').showModal();
+});
+$('cashFlowButton').addEventListener('click',()=>{
+ const dialog=$('cashSessionDialog');
+ $('cashCloseMsg').textContent='';
+ dialog.showModal();
+ const field=currentCashSession?.fechado_em?null:$(currentCashSession?'cashCounted':'cashOpening');
+ field?.focus();
+});
+document.querySelectorAll('#view-caixa [data-cash-dismiss]').forEach(button=>{
+ button.addEventListener('click',()=>button.closest('dialog').close());
+});
+async function loadCashOpening(day,active,version){
  const {data,error}=await db.from('talento_fechamentos_caixa').select('*').eq('dia',day).maybeSingle();
- if(error){currentCashSession=null;$('cashOpenStatus').textContent='Abertura/fechamento indisponível: '+error.message+' — execute o SQL de fechamento.';return;}
- currentCashSession=data;
+ if(version!==cashLoadVersion)return;
+ currentCashSession=error?null:data;
+ const receipt=$('cashClosingReceipt');
+ receipt.replaceChildren();
+ receipt.hidden=true;
+ const breakdown=$('cashNewSummary');
+ breakdown.replaceChildren();
+ $('cashCalculation').hidden=true;
+ $('cashOpeningStep').hidden=true;
+ $('cashClosingStep').hidden=true;
+ if(error){
+  $('cashLoadMsg').textContent='Abertura e fechamento indisponíveis: '+error.message;
+  return;
+ }
  const opened=!!data,closed=!!data?.fechado_em;
- $('cashOpening').disabled=opened;$('cashOpenButton').disabled=opened;
- $('cashCounted').disabled=!opened||closed;$('cashCloseButton').disabled=!opened||closed;
- if(opened)$('cashOpening').value=data.abertura_dinheiro;
- if(closed)$('cashCounted').value=data.dinheiro_contado;
- $('cashOpenStatus').textContent=!opened?'Caixa ainda não aberto nesta data.':closed?'Caixa fechado em '+localDate(data.fechado_em):'Caixa aberto — aguardando fechamento.';
+ const action=!opened?'Abrir caixa':closed?'Ver fechamento':'Fechar caixa';
+ $('cashFlowButton').textContent=action;
+ $('cashSessionTitle').textContent=action;
+ $('cashOpenStatus').textContent=!opened?'Caixa ainda não aberto.':closed?'Caixa fechado em '+localDate(data.fechado_em):'Caixa aberto.';
+ $('cashFlowButton').disabled=false;
+ $('cashOpeningStep').hidden=opened;
+ $('cashOpenButton').disabled=opened||cashSessionBusy;
+ $('cashClosingStep').hidden=!opened||closed;
+ $('cashCloseButton').disabled=!opened||closed||cashSessionBusy;
+ if(!opened)return;
+
  const valid=active.filter(x=>['pagamento','despesa','vale','comissao'].includes(x.tipo));
- const sum=(predicate)=>valid.filter(predicate).reduce((a,x)=>a+Number(x.valor||0),0);
- const received=m=>sum(x=>x.tipo==='pagamento'&&x.forma===m);
- const cashOut=sum(x=>['vale','despesa','comissao'].includes(x.tipo)&&String(x.forma||'').trim().toLowerCase()==='dinheiro');
- const unknown=valid.filter(x=>x.tipo!=='pagamento'&&!x.forma);
- const opening=Number(data?.abertura_dinheiro||0),expected=opening+received('dinheiro')-cashOut;
- target.append(cashCard('Dinheiro inicial',brl(opening),'Não entra no faturamento'),cashCard('Recebido em dinheiro',brl(received('dinheiro'))),cashCard('Saídas em dinheiro',brl(cashOut)),cashCard('Dinheiro esperado',brl(expected)),cashCard('Pix recebido',brl(received('pix'))),cashCard('Débito recebido',brl(received('debito'))),cashCard('Crédito recebido',brl(received('credito'))));
- if(unknown.length){const msg=document.createElement('p');msg.className='cash-alert';msg.textContent=`Atenção: ${unknown.length} saída(s) antiga(s) sem forma de pagamento. Confira antes de fechar: não foram descontadas do dinheiro físico.`;target.append(msg)}
- if(closed){const diff=Number(data.dinheiro_contado)-Number(data.dinheiro_esperado);const msg=document.createElement('p');msg.className=Math.abs(diff)<.005?'cash-good':'cash-alert';msg.textContent=`Fechamento registrado: esperado ${brl(data.dinheiro_esperado)}, contado ${brl(data.dinheiro_contado)}, diferença ${brl(diff)}.`;target.append(msg)}
+ const sum=predicate=>valid.filter(predicate).reduce((a,x)=>a+Number(x.valor||0),0);
+ const cashIn=sum(x=>x.tipo==='pagamento'&&x.forma==='dinheiro');
+ const cashOut=sum(x=>x.tipo!=='pagamento'&&String(x.forma||'').trim().toLowerCase()==='dinheiro');
+ const unknown=valid.filter(x=>x.tipo!=='pagamento'&&!x.forma).length;
+ const opening=Number(data.abertura_dinheiro||0),expected=opening+cashIn-cashOut;
+ $('cashExpected').textContent=brl(closed?data.dinheiro_esperado:expected);
+ $('cashClosingExpected').textContent=brl(expected);
+ if(closed){
+  const diff=Number(data.dinheiro_contado)-Number(data.dinheiro_esperado);
+  const amounts=document.createElement('dl');
+  amounts.className='cash-breakdown';
+  cashReceiptLine(amounts,'Dinheiro esperado',data.dinheiro_esperado);
+  cashReceiptLine(amounts,'Dinheiro contado',data.dinheiro_contado);
+  cashReceiptLine(amounts,'Diferença',diff);
+  receipt.append(amounts);
+  receipt.hidden=false;
+  return;
+ }
+ $('cashCalculation').hidden=false;
+ cashReceiptLine(breakdown,'Dinheiro inicial',opening);
+ cashReceiptLine(breakdown,'Recebido em dinheiro',cashIn);
+ cashReceiptLine(breakdown,'Saídas em dinheiro',cashOut);
+ if(unknown)$('cashWarning').textContent=`Confira ${unknown} saída(s) sem forma de pagamento antes de fechar.`;
 }
 $('cashOpenButton').addEventListener('click',async()=>{
+ if(cashSessionBusy)return;
  const day=$('cashDate').value||today(),valor=Number($('cashOpening').value);
  if(!Number.isFinite(valor)||valor<0){$('cashCloseMsg').textContent='Informe um valor inicial válido.';return}
  if(day!==today()&&!confirm('Abrir caixa em uma data diferente de hoje?'))return;
- const button=$('cashOpenButton');button.disabled=true;
+ cashSessionBusy=true;
+ $('cashOpenButton').disabled=true;
+ $('cashCloseMsg').textContent='Abrindo caixa…';
  const {error}=await db.from('talento_fechamentos_caixa').insert({dia:day,abertura_dinheiro:valor});
- if(error){$('cashCloseMsg').textContent='Erro ao abrir: '+error.message;button.disabled=false;return}
+ cashSessionBusy=false;
+ if(error){$('cashCloseMsg').textContent='Erro ao abrir: '+error.message;$('cashOpenButton').disabled=false;return}
+ $('cashSessionDialog').close();
  await loadCash();
 });
 $('cashCloseButton').addEventListener('click',async()=>{
+ if(cashSessionBusy)return;
  const day=$('cashDate').value||today(),counted=Number($('cashCounted').value);
  if($('cashCounted').value===''||!Number.isFinite(counted)||counted<0){$('cashCloseMsg').textContent='Informe o dinheiro contado.';return}
  if(!currentCashSession||currentCashSession.fechado_em){$('cashCloseMsg').textContent='Caixa não está aberto ou já foi fechado.';return}
+ const session=currentCashSession;
  const range=localDayRange(day);
+ cashSessionBusy=true;
+ const button=$('cashCloseButton');
+ button.disabled=true;
+ $('cashCloseMsg').textContent='Conferindo dinheiro…';
  const {data:mov,error:readError}=await db.from('caixa_movimentos').select('tipo,valor,forma,estornado').gte('criado_em',range.start).lte('criado_em',range.end);
- if(readError){$('cashCloseMsg').textContent='Erro ao conferir movimentos: '+readError.message;return}
+ if(readError){
+  cashSessionBusy=false;button.disabled=false;
+  $('cashCloseMsg').textContent='Erro ao conferir movimentos: '+readError.message;
+  return;
+ }
  const active=(mov||[]).filter(x=>!x.estornado);
  const unclassified=active.filter(x=>['vale','despesa','comissao'].includes(x.tipo)&&!x.forma);
- if(unclassified.length){$('cashCloseMsg').textContent=`Não é seguro fechar: ${unclassified.length} saída(s) sem forma de pagamento. Classifique os lançamentos antigos primeiro.`;return}
+ if(unclassified.length){cashSessionBusy=false;button.disabled=false;$('cashCloseMsg').textContent=`Não é seguro fechar: ${unclassified.length} saída(s) sem forma de pagamento. Classifique os lançamentos antigos primeiro.`;return}
  const income=active.filter(x=>x.tipo==='pagamento'&&x.forma==='dinheiro').reduce((n,x)=>n+Number(x.valor),0);
  const out=active.filter(x=>['vale','despesa','comissao'].includes(x.tipo)&&String(x.forma||'').trim().toLowerCase()==='dinheiro').reduce((n,x)=>n+Number(x.valor),0);
- const expected=Number(currentCashSession.abertura_dinheiro)+income-out;
- if(!confirm(`Fechar ${day}? Esperado ${brl(expected)}; contado ${brl(counted)}; diferença ${brl(counted-expected)}.`))return;
- const button=$('cashCloseButton');button.disabled=true;
+ const expected=Number(session.abertura_dinheiro)+income-out;
+ if(!confirm(`Fechar ${day}? Esperado ${brl(expected)}, contado ${brl(counted)}, diferença ${brl(counted-expected)}.`)){
+  cashSessionBusy=false;button.disabled=false;$('cashCloseMsg').textContent='';
+  return;
+ }
  const {data,error}=await db.from('talento_fechamentos_caixa').update({fechado_em:new Date().toISOString(),dinheiro_esperado:expected,dinheiro_contado:counted}).eq('dia',day).is('fechado_em',null).select('dia');
+ cashSessionBusy=false;
  if(error||!data?.length){$('cashCloseMsg').textContent='Falha ao fechar: '+(error?.message||'O caixa já foi fechado.');button.disabled=false;return}
+ $('cashCloseMsg').textContent='';
  await loadCash();
+ if($('cashDate').value===day)$('cashActionMsg').textContent='Fechamento registrado.';
 });
 
 // Produtos: cadastro e recebimento integrado.
