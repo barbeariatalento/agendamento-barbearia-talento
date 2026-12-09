@@ -246,7 +246,7 @@ main.content:has(> #view-agenda.active) {
 <div class="modal-wrap" id="quickChoice" role="dialog" aria-modal="true"><div class="modal"><h2 id="quickChoiceTitle">Horário livre</h2><p class="notice">Escolha o que deseja fazer.</p><div class="cash-modal-actions"><button type="button" class="btn" id="quickAgendar">✂ Agendar cliente</button><button type="button" class="btn alt" id="quickBloquear">🔒 Bloquear horário</button><button type="button" class="btn alt" id="quickFechar">Voltar</button></div></div></div>
 <div class="modal-wrap" id="modalWrap" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><h2 id="modalTitle">Novo agendamento</h2><form id="bookingForm"><div class="full"><label for="clienteNome">Nome do cliente</label><input id="clienteNome" list="talentoClientes" autocomplete="off" required maxlength="120"><datalist id="talentoClientes"></datalist></div><div class="full"><label for="clienteTelefone">WhatsApp</label><input id="clienteTelefone" required maxlength="30" inputmode="tel"></div><div><label for="bookingProf">Profissional</label><select id="bookingProf" required></select></div><div><label for="bookingServico">Serviço</label><select id="bookingServico" required></select></div><div><label for="bookingDate">Data</label><input type="date" id="bookingDate" required></div><div><label for="bookingTime">Início</label><input id="bookingTime" type="time" step="60" required><label for="bookingEnd">Término</label><input id="bookingEnd" type="time" step="60" required></div><div class="full" style="padding:12px;border:1px solid #39506b;border-radius:10px"><label style="display:flex;align-items:center;gap:9px;color:white"><input id="bookingRepeat" type="checkbox" style="width:auto"> Repetir agendamento no mesmo dia e horário</label><div id="repeatOptions" style="display:none;margin-top:10px"><label for="bookingRepeatFrequency">Frequência</label><select id="bookingRepeatFrequency"><option value="7">Semanal (a cada 7 dias)</option><option value="14">Quinzenal (a cada 14 dias)</option><option value="15">A cada 15 dias</option></select><label for="bookingRepeatCount" style="margin-top:10px">Quantidade de agendamentos (incluindo o primeiro)</label><select id="bookingRepeatCount"><option value="4">4 agendamentos</option><option value="8">8 agendamentos</option><option value="12">12 agendamentos</option><option value="26">26 agendamentos</option></select><p class="notice">Horários ocupados, bloqueios e folgas serão ignorados; encaixes manuais podem ocorrer durante pausas.</p></div></div><p class="notice full" id="bookingMsg" role="status"></p><div class="footer full"><button type="button" class="btn alt" id="cancelModal">Cancelar</button><button type="submit" class="btn" id="salvar">Confirmar agendamento</button></div></form></div></div>
 <div class="modal-wrap" id="paymentModal" role="dialog" aria-modal="true" aria-labelledby="paymentTitle"><div class="modal"><h2 id="paymentTitle">Receber cliente</h2><p id="paymentClient"></p><p id="paymentService" class="notice"></p><form id="paymentForm" style="display:grid;gap:12px"><div><label for="paymentValue">Valor recebido (R$)</label><input type="number" id="paymentValue" step="0.01" min="0.01" required></div><div><label>Serviços extras vendidos (opcional)</label><div id="paymentExtras"></div><button type="button" class="btn alt" id="addPaymentExtra">+ Adicionar extra</button></div><div><label>Produtos vendidos (opcional)</label><div id="paymentProducts"></div><button id="addPaymentProduct" class="btn alt" type="button">+ Adicionar produto</button></div><p class="notice" id="paymentTotal"></p><div><label for="paymentMethod">Forma de pagamento</label><select id="paymentMethod"><option value="pix">Pix transferência</option><option value="pix_maquina">Pix máquina</option><option value="dinheiro">Dinheiro</option><option value="debito">Cartão de débito</option><option value="credito">Cartão de crédito</option></select></div><div style="display:flex;align-items:center;gap:9px"><input type="checkbox" id="paymentSplit" style="width:auto"><label for="paymentSplit">Dividir em duas formas de pagamento</label></div><div id="paymentSplitFields" style="display:none"><label for="paymentMethod2">Segunda forma</label><select id="paymentMethod2"><option value="dinheiro">Dinheiro</option><option value="pix">Pix transferência</option><option value="pix_maquina">Pix máquina</option><option value="debito">Cartão de débito</option><option value="credito">Cartão de crédito</option></select><label for="paymentValue2">Valor da segunda forma (R$)</label><input type="number" id="paymentValue2" min="0.01" step="0.01" placeholder="Ex.: 20,00"><p class="notice" id="paymentSplitSummary"></p></div><p id="paymentMsg" class="notice" role="status"></p><div class="cash-modal-actions"><button class="btn alt" type="button" id="paymentCancel">Cancelar</button><button class="btn" type="submit" id="paymentSave">Confirmar recebimento</button></div></form></div></div>
-<div class="modal-wrap" id="manageBookingModal" role="dialog" aria-modal="true" aria-labelledby="manageBookingTitle"><div class="modal"><h2 id="manageBookingTitle">Comanda do agendamento</h2><p id="manageBookingInfo" class="notice"></p><div id="manageBookingPayment" class="mensalista-panel" style="display:none" aria-live="polite"></div><form id="manageBookingForm" style="display:grid;gap:12px"><div><label for="manageBookingService">Serviço</label><select id="manageBookingService" required></select></div><div><label for="manageBookingDate">Nova data</label><input type="date" id="manageBookingDate" required></div><div><label for="manageBookingTime">Novo início</label><input id="manageBookingTime" type="time" step="60" required><label for="manageBookingEnd">Novo término</label><input id="manageBookingEnd" type="time" step="60" required></div><div id="manageMensalista" class="mensalista-panel" style="display:none"></div><p id="manageBookingMsg" class="notice" role="status"></p><div class="cash-modal-actions"><button type="button" class="btn alt" id="manageBookingWhatsApp">📲 Enviar confirmação</button><button type="button" class="btn alt" id="manageBookingClose">Fechar</button><button type="button" class="btn alt" id="manageBookingCancel">Cancelar agendamento</button><button type="button" class="btn alt" id="manageBookingPackage" style="display:none">🎟 Registrar corte do plano</button><button type="button" class="btn alt" id="manageBookingReceive">Receber pagamento</button><button type="submit" class="btn" id="manageBookingSave">Salvar remarcação</button></div></form></div></div>
+<div class="modal-wrap" id="manageBookingModal" role="dialog" aria-modal="true" aria-labelledby="manageBookingTitle"><div class="modal"><h2 id="manageBookingTitle">Comanda do agendamento</h2><p id="manageBookingInfo" class="notice"></p><div id="manageBookingPayment" class="mensalista-panel" style="display:none" aria-live="polite"></div><form id="manageBookingForm" style="display:grid;gap:12px"><div><label for="manageBookingProfessional">Barbeiro</label><select id="manageBookingProfessional" required></select></div><div><label for="manageBookingService">Serviço</label><select id="manageBookingService" required></select></div><div><label for="manageBookingDate">Nova data</label><input type="date" id="manageBookingDate" required></div><div><label for="manageBookingTime">Novo início</label><input id="manageBookingTime" type="time" step="60" required><label for="manageBookingEnd">Novo término</label><input id="manageBookingEnd" type="time" step="60" required></div><div id="manageMensalista" class="mensalista-panel" style="display:none"></div><p id="manageBookingMsg" class="notice" role="status"></p><div class="cash-modal-actions"><button type="button" class="btn alt" id="manageBookingWhatsApp">📲 Enviar confirmação</button><button type="button" class="btn alt" id="manageBookingClose">Fechar</button><button type="button" class="btn alt" id="manageBookingCancel">Cancelar agendamento</button><button type="button" class="btn alt" id="manageBookingPackage" style="display:none">🎟 Registrar corte do plano</button><button type="button" class="btn alt" id="manageBookingReceive">Receber pagamento</button><button type="submit" class="btn" id="manageBookingSave">Salvar alterações</button></div></form></div></div>
 <div class="modal-wrap" id="talentoBlockModal" role="dialog" aria-modal="true"><div class="modal"><h2>Editar bloqueio</h2><form id="talentoBlockEdit" style="display:grid;grid-template-columns:1fr"><label>Início<input id="talentoBlockStart" type="datetime-local" required></label><label>Término<input id="talentoBlockEnd" type="datetime-local" required></label><label>Motivo<input id="talentoBlockReason" maxlength="120"></label><p id="talentoBlockMessage" class="notice" role="status"></p><div class="cash-modal-actions"><button type="button" class="btn alt" id="talentoBlockClose">Fechar</button><button type="button" class="btn alt" id="talentoBlockDelete">Desbloquear</button><button class="btn" type="submit">Salvar</button></div></form></div></div><div class="modal-wrap" id="durModal"><div class="modal"><h2 id="durTitle"></h2><p class="notice">Configure os minutos de cada serviço. Novos serviços usam o tempo padrão até serem personalizados.</p><form id="durForm" style="display:block"><div id="durRows"></div><p id="durMsg" class="notice"></p><button class="btn" type="submit">Salvar tempos</button> <button class="btn alt" type="button" id="durClose">Fechar</button></form></div></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 'use strict';
 const SUPABASE_URL='https://urfeqeoqkpgzuyulklnk.supabase.co';
@@ -953,19 +953,21 @@ async function loadRealCommissions(){
 
 // Gestão de agendamentos: remarcação e cancelamento exigem permissão UPDATE no Supabase.
 let managedBooking=null;
+let savingManagedBooking=false;
 let paidEditingMovement=null;
-function closeManageBooking(){managedBooking=null;$('manageBookingModal').style.display='none'}
+function closeManageBooking(){if(savingManagedBooking)return;managedBooking=null;$('manageBookingModal').style.display='none'}
 $('manageBookingClose').addEventListener('click',closeManageBooking);
 $('manageBookingModal').addEventListener('click',e=>{if(e.target===$('manageBookingModal'))closeManageBooking()});
-$('manageBookingReceive').addEventListener('click',()=>{const b=managedBooking;if(!b)return;const pagos=state.payments.filter(p=>String(p.agendamento_id)===String(b.id));if(pagos.length){openPaidComanda(b,pagos);return;}closeManageBooking();openPayment(b)});
+$('manageBookingReceive').addEventListener('click',()=>{const b=managedBooking;if(!b||savingManagedBooking)return;const pagos=state.payments.filter(p=>String(p.agendamento_id)===String(b.id));if(pagos.length){openPaidComanda(b,pagos);return;}closeManageBooking();openPayment(b)});
 $('manageBookingPackage').addEventListener('click',async()=>{
- const b=managedBooking,match=talentoPlanoDoAgendamento(b);if(!match)return;
+ const b=managedBooking,match=talentoPlanoDoAgendamento(b);if(savingManagedBooking||!match)return;
  closeManageBooking();showView('pacotes');$('pkgSearch').value=match.plano.cliente_telefone||match.plano.cliente_nome;
  await loadPackages();$('pkgRows').scrollIntoView({behavior:'smooth',block:'nearest'});
  // O botão Registrar uso permanece na lista, com confirmação antes de descontar um corte.
 });
 
-async function openManageBooking(b){
+function openManageBooking(b){
+ if(savingManagedBooking)return;
  managedBooking=b;
  const svc=state.services.find(s=>String(s.id)===String(b.servico_id));
  const prof=state.professionals.find(p=>String(p.id)===String(b.profissional_id));
@@ -974,8 +976,15 @@ async function openManageBooking(b){
  painel.style.display=mensal?'block':'none';botao.style.display=mensal?'inline-block':'none';
  if(mensal){painel.replaceChildren();const titulo=document.createElement('strong');titulo.textContent='🎟 CLIENTE MENSALISTA';const detalhe=document.createElement('p');detalhe.textContent=`Plano: ${mensal.plano.quantidade} cortes • ${mensal.usados} utilizados • ${mensal.restantes} restantes • validade ${mensal.plano.validade.split('-').reverse().join('/')}`;const nota=document.createElement('p');nota.textContent='Pagamento do plano é controlado separadamente. Registre 1 utilização somente depois do atendimento, sem cobrar novamente este corte.';painel.append(titulo,detalhe,nota)}
 
- $('manageBookingService').replaceChildren();state.services.forEach(s=>$('manageBookingService').add(new Option(s.nome+' • '+tempoIndividual(b.profissional_id,s)+' min',s.id)));$('manageBookingService').value=b.servico_id;
- $('manageBookingDate').value=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(b.inicio));
+ const professional=$('manageBookingProfessional');
+ professional.replaceChildren(...state.professionals.map(p=>new Option(p.nome,p.id)));
+ if(!prof)professional.add(new Option('Barbeiro atual (inativo)',b.profissional_id));
+ professional.value=b.profissional_id;
+ const service=$('manageBookingService');
+ service.replaceChildren(...state.services.map(s=>new Option(s.nome,s.id)));
+ if(!svc)service.add(new Option('Serviço atual (inativo)',b.servico_id));
+ service.value=b.servico_id;
+ $('manageBookingDate').value=talentoDiaBR(b.inicio);
  $('manageBookingMsg').textContent='';$('manageBookingModal').style.display='flex';
  const pagamentos=state.payments.filter(x=>String(x.agendamento_id)===String(b.id));
  const paid=pagamentos.length>0;
@@ -985,31 +994,81 @@ async function openManageBooking(b){
  painelPagamento.append(pagamentoTitulo,pagamentoDetalhe);
  $('manageBookingReceive').textContent='📋 Abrir comanda';$('manageBookingReceive').disabled=false;
  $('manageBookingCancel').disabled=paid;$('manageBookingSave').disabled=paid;
+ professional.disabled=paid;
  if(paid)$('manageBookingMsg').textContent='Atendimento pago: estorne o recebimento no Caixa antes de alterar o agendamento.';
  $('manageBookingTime').value=localTime(b.inicio);$('manageBookingEnd').value=localTime(b.fim);
- await updateManageTimes();
 }
-async function updateManageTimes(){
- const b=managedBooking;if(!b)return;
- if(!timeBounds($('manageBookingDate').value))$('manageBookingMsg').textContent='Sem expediente nesta data.';
- else $('manageBookingMsg').textContent='Escolha início e término. Conflitos serão verificados ao salvar.';
-}
-$('manageBookingDate').addEventListener('change',updateManageTimes);$('manageBookingService').addEventListener('change',()=>{const svc=state.services.find(s=>String(s.id)===$('manageBookingService').value);if(svc&&$('manageBookingTime').value)$('manageBookingEnd').value=clock(toMinutes($('manageBookingTime').value)+tempoIndividual(managedBooking.profissional_id,svc));updateManageTimes()});
+$('manageBookingService').addEventListener('change',()=>{
+ const svc=state.services.find(s=>String(s.id)===$('manageBookingService').value);
+ const start=$('manageBookingTime').value;
+ if(svc&&start)$('manageBookingEnd').value=clock(toMinutes(start)+tempoIndividual($('manageBookingProfessional').value,svc));
+});
 $('manageBookingForm').addEventListener('submit',async e=>{
- e.preventDefault();const b=managedBooking;if(!b)return;
- const date=$('manageBookingDate').value,time=$('manageBookingTime').value,finish=$('manageBookingEnd').value,svc=state.services.find(s=>String(s.id)===String($('manageBookingService').value));if(!date||!time||!finish||!svc)return;
- const start=new Date(`${date}T${time}:00-03:00`),end=new Date(`${date}T${finish}:00-03:00`);const bounds=timeBounds(date);const [sh,sm]=time.split(':').map(Number),[eh,em]=finish.split(':').map(Number);if(!bounds||sh*60+sm<bounds.start||eh*60+em>bounds.end||end<=start||!withinStaffHours(b.profissional_id,date,sh*60+sm,eh*60+em)){$('manageBookingMsg').textContent='Confira início e término dentro do expediente.';return;}
- const button=$('manageBookingSave');button.disabled=true;$('manageBookingMsg').textContent='Verificando e salvando...';
- const check=await db.from('agendamentos').select('id,inicio,fim,status').eq('profissional_id',b.profissional_id).lt('inicio',end.toISOString()).gt('fim',start.toISOString());
- if(check.error){$('manageBookingMsg').textContent=check.error.message;button.disabled=false;return}
- if((check.data||[]).some(x=>String(x.id)!==String(b.id)&&!cancelled(x.status))||await hasBlock(b.profissional_id,start,end)){$('manageBookingMsg').textContent='Horário ocupado. Escolha outro.';button.disabled=false;await updateManageTimes();return}
- const result=await db.from('agendamentos').update({inicio:start.toISOString(),fim:end.toISOString(),servico_id:svc.id}).eq('id',b.id).select('id');
- button.disabled=false;
- if(result.error||!result.data?.length){$('manageBookingMsg').textContent='Não foi possível remarcar: '+(result.error?.message||'Sem permissão de atualização.');return}
- closeManageBooking();$('dataAgenda').value=date;await loadAgenda();setStatus('Agendamento remarcado com sucesso.');
+ e.preventDefault();
+ const b=managedBooking,button=$('manageBookingSave'),msg=$('manageBookingMsg');
+ if(!b||savingManagedBooking||button.disabled)return;
+
+ const professional=$('manageBookingProfessional').value;
+ const transferred=professional!==String(b.profissional_id);
+ const date=$('manageBookingDate').value,time=$('manageBookingTime').value,finish=$('manageBookingEnd').value;
+ const service=$('manageBookingService').value;
+ if(!date||!time||!finish||!service||!professional)return;
+ if(transferred&&!state.professionals.some(p=>String(p.id)===professional)){
+  msg.textContent='Selecione um barbeiro ativo.';
+  return;
+ }
+ const sameDate=date===talentoDiaBR(b.inicio);
+ const start=new Date(sameDate&&time===localTime(b.inicio)?b.inicio:`${date}T${time}:00-03:00`);
+ const end=new Date(sameDate&&finish===localTime(b.fim)?b.fim:`${date}T${finish}:00-03:00`);
+ const startMin=toMinutes(time),endMin=toMinutes(finish);
+ savingManagedBooking=true;
+ button.disabled=true;
+ msg.textContent='Verificando disponibilidade...';
+ try{
+  const bounds=timeBounds(date);
+  let withinHours=bounds&&startMin>=bounds.start&&endMin<=bounds.end&&withinStaffHours(professional,date,startMin,endMin);
+  if(talentoIsMonday(date)&&date!==state.date){
+   const monday=await db.from('talento_segundas_especiais').select('inicio,fim')
+    .eq('data',date).eq('profissional_id',professional).eq('ativo',true).maybeSingle();
+   if(monday.error)throw new Error('Não foi possível consultar o expediente desta segunda-feira.');
+   withinHours=monday.data&&startMin>=toMinutes(monday.data.inicio)&&endMin<=toMinutes(monday.data.fim);
+  }
+  if(!withinHours||end<=start){
+   throw new Error('Confira início e término dentro do expediente do barbeiro selecionado.');
+  }
+  const [overlaps,blocked,payment]=await Promise.all([
+   db.from('agendamentos').select('id,status').eq('profissional_id',professional).lt('inicio',end.toISOString()).gt('fim',start.toISOString()),
+   hasBlock(professional,start,end),
+   db.from('caixa_movimentos').select('agendamento_id').eq('tipo','pagamento').eq('estornado',false).eq('agendamento_id',b.id).limit(1)
+  ]);
+  if(overlaps.error)throw new Error('Não foi possível verificar os agendamentos do barbeiro.');
+  if(payment.error)throw new Error('Não foi possível confirmar a situação do pagamento.');
+  if(payment.data?.length)throw new Error('Este atendimento já tem pagamento registrado.');
+  if(blocked||overlaps.data?.some(x=>String(x.id)!==String(b.id)&&!cancelled(x.status))){
+   throw new Error('Horário ocupado ou bloqueado para o barbeiro selecionado. Escolha outro horário.');
+  }
+
+  const changes={inicio:start.toISOString(),fim:end.toISOString(),servico_id:service};
+  if(transferred)changes.profissional_id=professional;
+  const result=await db.from('agendamentos').update(changes)
+   .eq('id',b.id).eq('profissional_id',b.profissional_id).eq('servico_id',b.servico_id)
+   .eq('inicio',b.inicio).eq('fim',b.fim).eq('status',b.status).select('id');
+  if(result.error)throw result.error;
+  if(!result.data?.length)throw new Error('O agendamento mudou ou não pôde ser atualizado. Recarregue a agenda.');
+ }catch(error){
+  msg.textContent='Não foi possível salvar. '+error.message;
+  return;
+ }finally{
+  savingManagedBooking=false;
+  button.disabled=false;
+ }
+ closeManageBooking();
+ $('dataAgenda').value=date;
+ await loadAgenda();
+ setStatus(transferred?'Agendamento transferido com sucesso.':'Agendamento remarcado com sucesso.');
 });
 $('manageBookingCancel').addEventListener('click',async()=>{
- const b=managedBooking;if(!b)return;
+ const b=managedBooking;if(!b||savingManagedBooking)return;
  if(!confirm(`Cancelar o agendamento de ${b.cliente_nome}?`))return;
  const button=$('manageBookingCancel');button.disabled=true;$('manageBookingMsg').textContent='Cancelando...';
  const result=await db.from('agendamentos').update({status:'cancelado'}).eq('id',b.id).select('id');
@@ -1037,7 +1096,7 @@ async function talentoMove(b,date,target,bounds){
  if(!Number.isFinite(duration)||duration<=0||target<bounds.start||endMin>bounds.end||!withinStaffHours(b.profissional_id,date,target,endMin)){alert('Escolha um horário dentro do expediente.');return;}
  const start=new Date(`${date}T${clock(target)}:00-03:00`),end=new Date(start.getTime()+duration*60000);
  if(!confirm(`Remarcar ${b.cliente_nome} para ${clock(target)}–${clock(endMin)}? O pagamento não será alterado.`))return;
- talentoMoving=true;try{const r=await db.from('agendamentos').select('id,status').eq('profissional_id',b.profissional_id).lt('inicio',end.toISOString()).gt('fim',start.toISOString());if(r.error)throw r.error;if((r.data||[]).some(x=>String(x.id)!==String(b.id)&&!cancelled(x.status))||await hasBlock(b.profissional_id,start,end))throw new Error('Horário ocupado ou bloqueado.');const z=await db.from('agendamentos').update({inicio:start.toISOString(),fim:end.toISOString()}).eq('id',b.id).eq('inicio',b.inicio).eq('fim',b.fim).eq('status',b.status).select('id');if(z.error||!z.data?.length)throw new Error(z.error?.message||'Registro alterado ou sem permissão. Atualize a agenda.');await loadAgenda();setStatus('Horário remarcado. Pagamentos preservados.');}catch(e){alert('Não foi possível remarcar: '+e.message);}finally{talentoMoving=false;}
+ talentoMoving=true;try{const r=await db.from('agendamentos').select('id,status').eq('profissional_id',b.profissional_id).lt('inicio',end.toISOString()).gt('fim',start.toISOString());if(r.error)throw r.error;if((r.data||[]).some(x=>String(x.id)!==String(b.id)&&!cancelled(x.status))||await hasBlock(b.profissional_id,start,end))throw new Error('Horário ocupado ou bloqueado.');const z=await db.from('agendamentos').update({inicio:start.toISOString(),fim:end.toISOString()}).eq('id',b.id).eq('profissional_id',b.profissional_id).eq('inicio',b.inicio).eq('fim',b.fim).eq('status',b.status).select('id');if(z.error||!z.data?.length)throw new Error(z.error?.message||'Registro alterado ou sem permissão. Atualize a agenda.');await loadAgenda();setStatus('Horário remarcado. Pagamentos preservados.');}catch(e){alert('Não foi possível remarcar: '+e.message);}finally{talentoMoving=false;}
 }
 function talentoEditBlock(b){
  const modal=$('talentoBlockModal'),form=$('talentoBlockEdit'),msg=$('talentoBlockMessage');$('talentoBlockStart').value=dateTimeLocal(b.inicio);$('talentoBlockEnd').value=dateTimeLocal(b.fim);$('talentoBlockReason').value=b.motivo||'';msg.textContent='';modal.style.display='flex';let busy=false;
