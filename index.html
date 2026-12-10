@@ -6,11 +6,54 @@
 <style>
 :root{font-family:Arial,sans-serif;color:#f7f7f7;background:#101012}*{box-sizing:border-box}body{margin:0;padding:0 14px 35px}.top{background:#19191c;margin:0 -14px 24px;padding:22px 14px;text-align:center;border-bottom:3px solid #d9212b}.top strong{font-size:24px;letter-spacing:.5px}.top p{color:#bbb;margin:8px 0 0}.wrap{max-width:480px;margin:auto}.progress{display:flex;gap:6px;margin:18px 0 24px}.progress span{height:5px;background:#3b3b40;border-radius:5px;flex:1}.progress span.active{background:#e42b35}h1{font-size:23px;margin:0 0 10px}p.hint{color:#bbb;font-size:14px;line-height:1.5;margin:0 0 20px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.choice{border:1px solid #555;background:#222226;color:#fff;padding:18px 10px;border-radius:13px;font-size:16px;cursor:pointer;min-height:92px}.choice small{display:block;color:#bbb;margin-top:8px}.grid.services{grid-template-columns:1fr 1fr}.grid.services .choice{min-height:100px;overflow-wrap:anywhere}.choice.selected{border:2px solid #f13540;background:#35191d}.times{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.times .choice{min-height:52px;padding:12px 3px;font-weight:bold}.field{display:block;margin:15px 0 7px;font-weight:bold}input{display:block;width:100%;padding:15px;font-size:16px;border:1px solid #555;border-radius:10px;background:#222226;color:white;color-scheme:dark}button:disabled{opacity:.45;cursor:not-allowed}.actions{display:flex;gap:10px;margin-top:22px}.btn{background:#d9212b;color:white;border:0;border-radius:11px;padding:16px;font-size:16px;font-weight:bold;cursor:pointer;flex:1}.back{background:#333;flex:0 0 95px}.whats{display:block;background:#188a4a;color:white;text-decoration:none;text-align:center;border-radius:12px;padding:18px;font-weight:bold;margin-top:20px}.summary{background:#222226;border-radius:13px;padding:16px;line-height:1.9;margin-top:18px}.summary div{display:flex;justify-content:space-between;gap:15px}.summary span{color:#bbb}.summary b{text-align:right;overflow-wrap:anywhere}.success{text-align:center;font-size:58px;color:#45d483}.notice{color:#f5c7c7;line-height:1.5;min-height:22px;margin-top:16px}.muted{color:#aaa;font-size:13px;text-align:center;margin-top:14px}.hidden{display:none!important}
 .calendar{display:block;text-align:center;text-decoration:none;margin-top:20px}
+[hidden]{display:none!important}
+.abas{display:flex;gap:10px;margin-bottom:16px}
+.aba{border:1px solid #555;background:#222226;color:#fff;padding:12px 10px;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer;flex:1}
+.aba[aria-pressed="true"]{border-color:#f13540;background:#35191d}
+.agendamento-cliente{background:#222226;border:1px solid #45454b;border-radius:13px;padding:15px;margin:12px 0}
+.agendamento-cliente h2{font-size:16px;margin:0 0 8px;overflow-wrap:anywhere}
+.agendamento-cliente p{margin:0 0 10px;color:#ddd;line-height:1.4}
+.status-horario{display:inline-block;color:#98e3ae;font-size:14px}.status-horario.cancelado{color:#ffb8b8}
+.cancelar-horario{display:block;width:100%;margin-top:12px;padding:12px;background:#35191d;border:1px solid #a84d53}
+.meus-horarios a{color:#f5b6ba}.link-pessoal{margin-top:18px}
+.link-pessoal button{width:100%;background:#333}.link-pessoal input{margin-top:9px}
+.modal-horario{width:min(420px,calc(100% - 28px));color:#f7f7f7;background:#222226;border:1px solid #555;border-radius:13px;padding:20px}
+.modal-horario::backdrop{background:#000b}.modal-horario .actions{margin-top:12px}.modal-horario form .btn{width:100%}
+.modal-horario .back{margin-top:10px}
 </style>
 </head>
 <body>
 <header class="top"><strong>💈 BARBEARIA TALENTO</strong><p>Seu horário em poucos passos</p></header>
-<main class="wrap"><div id="progress" class="progress"></div><section id="screen"></section><div id="notice" class="notice" role="status" aria-live="polite"></div></main>
+<main class="wrap">
+  <nav class="abas" aria-label="Agendamento">
+    <button type="button" class="aba" id="abaAgendar" aria-controls="painelAgendar" aria-pressed="true">Agendar</button>
+    <button type="button" class="aba" id="abaHorarios" aria-controls="meusHorarios" aria-pressed="false">Meus horários</button>
+  </nav>
+  <div id="painelAgendar">
+    <div id="progress" class="progress"></div>
+    <section id="screen"></section>
+    <div id="notice" class="notice" role="status" aria-live="polite"></div>
+  </div>
+  <section id="meusHorarios" class="meus-horarios" aria-labelledby="tituloHorarios" hidden>
+    <h1 id="tituloHorarios">Meus horários</h1>
+    <div id="avisoHorarios" class="notice" role="status"></div>
+    <div id="listaHorarios" aria-live="polite"></div>
+    <div id="areaLinkPessoal" class="link-pessoal" hidden>
+      <p class="hint">Guarde seu link pessoal para consultar em outro aparelho. Quem tiver o link poderá consultar e cancelar seus horários.</p>
+      <button type="button" class="btn" id="copiarLinkPessoal">Copiar meu link pessoal</button>
+      <input id="linkPessoal" aria-label="Seu link pessoal" readonly hidden>
+    </div>
+  </section>
+  <dialog id="modalCancelar" class="modal-horario" aria-labelledby="tituloCancelar">
+    <h1 id="tituloCancelar">Cancelar este horário?</h1>
+    <p id="detalheCancelar" class="hint"></p>
+    <form id="formCancelar">
+      <p id="erroCancelar" role="status"></p>
+      <button class="btn" type="submit">Confirmar cancelamento</button>
+    </form>
+    <form method="dialog"><button class="btn back" type="submit" autofocus>Manter horário</button></form>
+  </dialog>
+</main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 'use strict';
@@ -23,6 +66,184 @@ let profissionais=[],etapa=0,carregando=false;
 let dados={profissional:null,servico:null,data:'',hora:'',nome:'',telefone:''};
 const screen=document.getElementById('screen'),notice=document.getElementById('notice');
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+const telaHorarios=document.getElementById('meusHorarios');
+const listaHorarios=document.getElementById('listaHorarios');
+const avisoHorarios=document.getElementById('avisoHorarios');
+const painelAgendar=document.getElementById('painelAgendar');
+const abaAgendar=document.getElementById('abaAgendar');
+const abaHorarios=document.getElementById('abaHorarios');
+const modalCancelar=document.getElementById('modalCancelar');
+const formCancelar=document.getElementById('formCancelar');
+const erroCancelar=document.getElementById('erroCancelar');
+const areaLinkPessoal=document.getElementById('areaLinkPessoal');
+const campoLinkPessoal=document.getElementById('linkPessoal');
+const chaveValida=chave=>/^[a-f0-9]{64}$/.test(chave||'');
+const CHAVE_NAVEGADOR='talento.meus-horarios.v1';
+const fuso='America/Sao_Paulo';
+const diaHorario=new Intl.DateTimeFormat('pt-BR',{timeZone:fuso,dateStyle:'full'});
+const horaHorario=new Intl.DateTimeFormat('pt-BR',{timeZone:fuso,hour:'2-digit',minute:'2-digit'});
+let chaveMemoria='';
+let chaveLink='';
+let versaoHorarios=0;
+let agendamentoCancelar=null;
+let cancelandoHorario=false;
+
+function lerChavePessoal(){
+  if(chaveLink||chaveMemoria)return chaveLink||chaveMemoria;
+  try{
+    const salva=localStorage.getItem(CHAVE_NAVEGADOR);
+    if(chaveValida(salva))return salva;
+  }catch{}
+  return '';
+}
+function guardarChavePessoal(chave){
+  chaveMemoria=chave;
+  try{localStorage.setItem(CHAVE_NAVEGADOR,chave);}catch{}
+}
+function obterChavePessoal(){
+  const existente=lerChavePessoal();
+  if(existente)return existente;
+  const criada=hexadecimal(crypto.getRandomValues(new Uint8Array(32)));
+  guardarChavePessoal(criada);
+  return criada;
+}
+function hexadecimal(bytes){
+  return Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
+}
+async function hashChavePessoal(){
+  const chave=obterChavePessoal();
+  const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(chave));
+  return hexadecimal(new Uint8Array(digest));
+}
+function linkDosHorarios(){
+  const url=new URL(location.href);
+  url.search='';
+  url.hash='meus-horarios='+lerChavePessoal();
+  return url.href;
+}
+function abrirAgendamento(){
+  versaoHorarios++;
+  telaHorarios.hidden=true;
+  painelAgendar.hidden=false;
+  abaAgendar.setAttribute('aria-pressed','true');
+  abaHorarios.setAttribute('aria-pressed','false');
+}
+function abrirMeusHorarios(){
+  painelAgendar.hidden=true;
+  telaHorarios.hidden=false;
+  abaHorarios.setAttribute('aria-pressed','true');
+  abaAgendar.setAttribute('aria-pressed','false');
+  avisoHorarios.textContent='';
+  campoLinkPessoal.hidden=true;
+  carregarMeusHorarios();
+}
+function contatoAgendamento(){
+  return '<a href="https://wa.me/'+WHATSAPP+'" target="_blank" rel="noopener noreferrer">Falar com a barbearia</a>';
+}
+function textoHorario(agendamento){
+  const inicio=new Date(agendamento.inicio);
+  return diaHorario.format(inicio)+' às '+horaHorario.format(inicio);
+}
+function linhaMeusHorarios(agendamento){
+  const status=String(agendamento.status||'Agendado');
+  const cancelado=['cancelado','cancelada','canceled'].includes(status.trim().toLowerCase());
+  const titulo=[agendamento.servico,agendamento.profissional].filter(Boolean).map(esc).join(' · ')||'Agendamento';
+  return `<article class="agendamento-cliente">
+    <h2>${titulo}</h2>
+    <p>${esc(textoHorario(agendamento))}</p>
+    <span class="status-horario ${cancelado?'cancelado':''}">${esc(cancelado?'Cancelado':status[0].toUpperCase()+status.slice(1))}</span>
+    ${agendamento.pode_cancelar?`<button class="btn cancelar-horario" type="button" data-agendamento="${esc(agendamento.id)}">Cancelar horário</button>`:''}
+  </article>`;
+}
+async function carregarMeusHorarios(){
+  const consultaAtual=++versaoHorarios;
+  const chave=lerChavePessoal();
+  areaLinkPessoal.hidden=true;
+  if(!chave){
+    listaHorarios.innerHTML='<p class="hint">Nenhum horário salvo neste navegador. Para agendamentos anteriores ou feitos pela barbearia, fale com nossa equipe.</p>'+contatoAgendamento();
+    return;
+  }
+  listaHorarios.innerHTML='<p class="hint">Carregando seus horários...</p>';
+  try{
+    const {data,error}=await db.rpc('talento_meus_horarios',{p_chave:chave});
+    if(consultaAtual!==versaoHorarios)return;
+    if(error||!Array.isArray(data))throw error||new Error('Resposta inválida');
+    if(!data.length){
+      listaHorarios.innerHTML='<p class="hint">Nenhum horário vinculado a este acesso.</p>'+contatoAgendamento();
+      return;
+    }
+    listaHorarios.innerHTML=data.map(linhaMeusHorarios).join('');
+    for(const botao of listaHorarios.querySelectorAll('[data-agendamento]')){
+      const agendamento=data.find(item=>item.id===botao.dataset.agendamento);
+      botao.onclick=()=>confirmarCancelamentoHorario(agendamento);
+    }
+    areaLinkPessoal.hidden=false;
+  }catch{
+    if(consultaAtual!==versaoHorarios)return;
+    listaHorarios.innerHTML='<p class="hint">Não foi possível carregar seus horários.</p><button class="btn" type="button" id="recarregarHorarios">Tentar novamente</button>';
+    document.getElementById('recarregarHorarios').onclick=carregarMeusHorarios;
+  }
+}
+function confirmarCancelamentoHorario(agendamento){
+  if(!agendamento?.pode_cancelar||cancelandoHorario)return;
+  agendamentoCancelar={id:agendamento.id,chave:lerChavePessoal()};
+  document.getElementById('detalheCancelar').textContent=textoHorario(agendamento);
+  erroCancelar.textContent='';
+  modalCancelar.showModal();
+}
+async function cancelarMeuHorario(event){
+  event.preventDefault();
+  if(cancelandoHorario||!agendamentoCancelar)return;
+  cancelandoHorario=true;
+  const botoes=modalCancelar.querySelectorAll('button');
+  botoes.forEach(botao=>{botao.disabled=true;});
+  erroCancelar.textContent='';
+  try{
+    const {data,error}=await db.rpc('talento_cancelar_meu_horario',{
+      p_chave:agendamentoCancelar.chave,p_agendamento:agendamentoCancelar.id
+    });
+    if(error)throw error;
+    modalCancelar.close();
+    avisoHorarios.textContent=data===true
+      ?'Horário cancelado. O horário foi liberado na agenda.'
+      :'Esse horário já não pode ser cancelado pelo link.';
+    await carregarMeusHorarios();
+  }catch{
+    erroCancelar.textContent='Não foi possível cancelar agora. Tente novamente.';
+  }finally{
+    cancelandoHorario=false;
+    botoes.forEach(botao=>{botao.disabled=false;});
+  }
+}
+async function copiarLinkPessoal(){
+  const link=linkDosHorarios();
+  try{
+    await navigator.clipboard.writeText(link);
+    avisoHorarios.textContent='Link pessoal copiado.';
+  }catch{
+    campoLinkPessoal.value=link;
+    campoLinkPessoal.hidden=false;
+    campoLinkPessoal.focus();
+    campoLinkPessoal.select();
+    avisoHorarios.textContent='Copie o link exibido abaixo.';
+  }
+}
+function abrirLinkPessoal(){
+  const parametros=new URLSearchParams(location.hash.slice(1));
+  const chave=parametros.get('meus-horarios');
+  if(!chaveValida(chave))return;
+  if(!lerChavePessoal())guardarChavePessoal(chave);
+  chaveLink=chave;
+  history.replaceState(null,'',location.pathname+location.search);
+  abrirMeusHorarios();
+}
+abaAgendar.onclick=abrirAgendamento;
+abaHorarios.onclick=abrirMeusHorarios;
+document.getElementById('copiarLinkPessoal').onclick=copiarLinkPessoal;
+formCancelar.addEventListener('submit',cancelarMeuHorario);
+modalCancelar.addEventListener('cancel',event=>{if(cancelandoHorario)event.preventDefault();});
+modalCancelar.addEventListener('close',()=>{agendamentoCancelar=null;});
+
 function aviso(t=''){notice.textContent=t;}
 function hojeBR(){return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());}
 function agoraBR(){return new Intl.DateTimeFormat('en-GB',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date());}
@@ -78,7 +299,7 @@ function render(){aviso();progresso();if(etapa===0){screen.innerHTML=`<h1>Com qu
 if(etapa===1){screen.innerHTML=`<h1>Qual serviço deseja?</h1><p class="hint">Escolha uma opção.</p><div class="grid services">${SERVICOS.map((s,i)=>`<button class="choice" onclick="selecionarServico(${i})"><b>${esc(s.nome)}</b><small>${s.minutos} minutos${s.preco!=null?' · '+formatarPreco(s.preco):''}</small></button>`).join('')}</div>${botoesNavegacao()}`;return;}
 if(etapa===2){screen.innerHTML=`<h1>Escolha dia e horário</h1><p class="hint">Profissional: ${esc(dados.profissional.nome)} · ${esc(nomeServico())}</p><label class="field" for="data">Data</label><input type="date" id="data" min="${hojeBR()}" value="${esc(dados.data)}" onchange="mudarData(this.value)"><p class="hint" style="margin-top:15px">Horários livres</p><div id="horarios" class="times"></div>${botoesNavegacao()}`;if(dados.data)buscarHorarios();else document.getElementById('horarios').innerHTML='<p class="hint">Escolha primeiro uma data.</p>';return;}
 if(etapa===3){screen.innerHTML=`<h1>Falta só um pouquinho!</h1><p class="hint">Informe seus dados para confirmar.</p><label class="field" for="nome">Seu nome</label><input id="nome" maxlength="100" autocomplete="name" placeholder="Nome completo" value="${esc(dados.nome)}"><label class="field" for="telefone">WhatsApp com DDD</label><input id="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(19) 99999-9999" value="${esc(dados.telefone)}"><div class="summary">${resumo()}</div><div class="actions"><button class="btn back" onclick="voltar()">Voltar</button><button id="confirmar" class="btn" onclick="confirmar()">Confirmar agendamento</button></div><p class="muted">Seu horário só estará confirmado após ser salvo na agenda.</p>`;return;}
-if(etapa===4){const texto=`Olá, Barbearia Talento! 💈\nMeu agendamento foi confirmado:\n\n👤 Cliente: ${dados.nome}\n📱 Telefone: ${dados.telefone}\n✂️ Profissional: ${dados.profissional.nome}\n💇 Serviço: ${nomeServico()}\n📅 Data: ${dataBR(dados.data)}\n🕒 Horário: ${dados.hora}`;screen.innerHTML=`<div class="success">✓</div><h1 style="text-align:center">Agendamento confirmado!</h1><p class="hint" style="text-align:center">Seu horário foi registrado na agenda.</p><div class="summary">${resumo(true)}</div><a class="btn calendar" id="calendar" download="agendamento-barbearia-talento.ics">Adicionar ao calendário</a><p class="muted">Abra e salve o evento no calendário para receber um lembrete 1 hora antes.</p><a class="whats" id="whats" target="_blank" rel="noopener noreferrer">🟢 Enviar agendamento pelo WhatsApp</a><p class="muted">O WhatsApp abrirá com a mensagem pronta. Toque em Enviar.</p><button class="btn" style="width:100%;margin-top:12px" onclick="novo()">Fazer outro agendamento</button>`;document.getElementById('calendar').href='data:text/calendar;charset=utf-8,'+encodeURIComponent(arquivoCalendario());document.getElementById('whats').href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(texto);}}
+if(etapa===4){const texto=`Olá, Barbearia Talento! 💈\nMeu agendamento foi confirmado:\n\n👤 Cliente: ${dados.nome}\n📱 Telefone: ${dados.telefone}\n✂️ Profissional: ${dados.profissional.nome}\n💇 Serviço: ${nomeServico()}\n📅 Data: ${dataBR(dados.data)}\n🕒 Horário: ${dados.hora}`;screen.innerHTML=`<div class="success">✓</div><h1 style="text-align:center">Agendamento confirmado!</h1><p class="hint" style="text-align:center">Seu horário foi registrado na agenda.</p><div class="summary">${resumo(true)}</div><a class="btn calendar" id="calendar" download="agendamento-barbearia-talento.ics">Adicionar ao calendário</a><p class="muted">Abra e salve o evento no calendário para receber um lembrete 1 hora antes.</p><a class="whats" id="whats" target="_blank" rel="noopener noreferrer">🟢 Enviar agendamento pelo WhatsApp</a><p class="muted">O WhatsApp abrirá com a mensagem pronta. Toque em Enviar.</p><button class="btn" style="width:100%;margin-top:12px" onclick="novo()">Fazer outro agendamento</button><button class="btn back" style="width:100%;margin-top:12px" type="button" onclick="abrirMeusHorarios()">Ver meus horários</button>`;document.getElementById('calendar').href='data:text/calendar;charset=utf-8,'+encodeURIComponent(arquivoCalendario());document.getElementById('whats').href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(texto);}}
 function resumo(comNome=false){return `${comNome?`<div><span>Cliente</span><b>${esc(dados.nome)}</b></div>`:''}<div><span>Profissional</span><b>${esc(dados.profissional.nome)}</b></div><div><span>Serviço</span><b>${esc(nomeServico())}</b></div>${dados.servico?.preco!=null?`<div><span>Valor informado</span><b>${esc(formatarPreco(dados.servico.preco))}</b></div>`:''}<div><span>Data</span><b>${esc(dataBR(dados.data))}</b></div><div><span>Horário</span><b>${esc(dados.hora)}</b></div>`;}
 function selecionarProfissional(i){dados.profissional=profissionais[i];dados.servico=null;dados.data='';dados.hora='';etapa=1;render();}
 function selecionarServico(i){dados.servico=SERVICOS[i];dados.data='';dados.hora='';etapa=2;render();}
@@ -154,7 +375,8 @@ try{
   if(ocupacoes.some(a=>inicio<new Date(a.fim)&&fim>new Date(a.inicio))){
     throw new Error('Esse horário já está ocupado ou bloqueado. Volte e escolha outro horário.');
   }
-  const {error}=await db.from('agendamentos').insert({cliente_nome:dados.nome,cliente_telefone:dados.telefone,profissional_id:dados.profissional.id,servico_id:dados.servico.id,inicio:inicio.toISOString(),fim:fim.toISOString(),status:'Confirmado'});if(error)throw error;etapa=4;render();}
+  const chave_cliente_hash=await hashChavePessoal();
+  const {error}=await db.from('agendamentos').insert({cliente_nome:dados.nome,cliente_telefone:dados.telefone,profissional_id:dados.profissional.id,servico_id:dados.servico.id,inicio:inicio.toISOString(),fim:fim.toISOString(),status:'Confirmado',chave_cliente_hash});if(error)throw error;etapa=4;render();}
 catch(e){console.error(e);aviso('Não foi possível confirmar. '+(e.message||'Confira a agenda antes de tentar novamente.'));}
 finally{salvando=false;const botao=document.getElementById('confirmar');if(botao)botao.disabled=false;}}
 async function iniciar(){screen.innerHTML='<p class="hint">Carregando profissionais...</p>';const {data,error}=await db.from('profissionais').select('id,nome').eq('ativo',true).order('nome');if(error||!data?.length){console.error(error);screen.innerHTML='<h1>Não foi possível carregar os profissionais.</h1><p class="hint">Tente atualizar a página ou entre em contato com a barbearia.</p>';return;}profissionais=data;
@@ -163,6 +385,8 @@ if(erroServicos||!servicosDB?.length){console.error('Erro ao carregar servicos:'
 SERVICOS=servicosDB.filter(s=>Number(s.duracao_minutos)>0).map(s=>({id:s.id,nome:s.nome,minutos:Number(s.duracao_minutos),preco:s.preco}));
 if(!SERVICOS.length){screen.innerHTML='<h1>Nenhum serviço disponível.</h1>';return;}
 render();}
+window.addEventListener('hashchange',abrirLinkPessoal);
+abrirLinkPessoal();
 iniciar();
 </script>
 </body>
