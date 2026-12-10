@@ -36,6 +36,11 @@
   </div>
   <section id="meusHorarios" class="meus-horarios" aria-labelledby="tituloHorarios" hidden>
     <h1 id="tituloHorarios">Meus horários</h1>
+    <form id="formConsultarHorarios">
+      <label class="field" for="telefoneHorarios">WhatsApp com DDD</label>
+      <input id="telefoneHorarios" type="tel" inputmode="tel" autocomplete="tel" maxlength="22" placeholder="(19) 99999-9999" required>
+      <div class="actions"><button class="btn" type="submit">Buscar meus horários</button></div>
+    </form>
     <div id="avisoHorarios" class="notice" role="status"></div>
     <div id="listaHorarios" aria-live="polite"></div>
     <div id="areaLinkPessoal" class="link-pessoal" hidden>
@@ -68,6 +73,8 @@ const screen=document.getElementById('screen'),notice=document.getElementById('n
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 const telaHorarios=document.getElementById('meusHorarios');
 const listaHorarios=document.getElementById('listaHorarios');
+const formConsultarHorarios=document.getElementById('formConsultarHorarios');
+const telefoneHorarios=document.getElementById('telefoneHorarios');
 const avisoHorarios=document.getElementById('avisoHorarios');
 const painelAgendar=document.getElementById('painelAgendar');
 const abaAgendar=document.getElementById('abaAgendar');
@@ -134,8 +141,11 @@ function abrirMeusHorarios(){
   abaHorarios.setAttribute('aria-pressed','true');
   abaAgendar.setAttribute('aria-pressed','false');
   avisoHorarios.textContent='';
+  versaoHorarios++;
+  listaHorarios.replaceChildren();
+  areaLinkPessoal.hidden=true;
   campoLinkPessoal.hidden=true;
-  carregarMeusHorarios();
+  if(!telefoneHorarios.value&&dados.telefone)telefoneHorarios.value=dados.telefone;
 }
 function contatoAgendamento(){
   return '<a href="https://wa.me/'+WHATSAPP+'" target="_blank" rel="noopener noreferrer">Falar com a barbearia</a>';
@@ -155,38 +165,53 @@ function linhaMeusHorarios(agendamento){
     ${agendamento.pode_cancelar?`<button class="btn cancelar-horario" type="button" data-agendamento="${esc(agendamento.id)}">Cancelar horário</button>`:''}
   </article>`;
 }
-async function carregarMeusHorarios(){
+function normalizarTelefone(valor){
+  return valor.replace(/\D/g,'').replace(/^55(?=\d{10,11}$)/,'');
+}
+function consultarHorarios(event){
+  event.preventDefault();
+  avisoHorarios.textContent='';
+  const telefone=normalizarTelefone(telefoneHorarios.value);
+  if(!/^\d{10,11}$/.test(telefone)){
+    avisoHorarios.textContent='Informe o WhatsApp com DDD.';
+    telefoneHorarios.focus();
+    return;
+  }
+  carregarMeusHorarios(telefone);
+}
+async function carregarMeusHorarios(telefone){
   const consultaAtual=++versaoHorarios;
   const chave=lerChavePessoal();
   areaLinkPessoal.hidden=true;
+  campoLinkPessoal.hidden=true;
   if(!chave){
-    listaHorarios.innerHTML='<p class="hint">Nenhum horário salvo neste navegador. Para agendamentos anteriores ou feitos pela barbearia, fale com nossa equipe.</p>'+contatoAgendamento();
+    listaHorarios.innerHTML='<p class="hint">Abra esta página no navegador em que fez o agendamento ou use seu link pessoal. Se marcou direto com a barbearia, fale com nossa equipe.</p>'+contatoAgendamento();
     return;
   }
   listaHorarios.innerHTML='<p class="hint">Carregando seus horários...</p>';
   try{
-    const {data,error}=await db.rpc('talento_meus_horarios',{p_chave:chave});
+    const {data,error}=await db.rpc('talento_meus_horarios',{p_chave:chave,p_telefone:telefone});
     if(consultaAtual!==versaoHorarios)return;
     if(error||!Array.isArray(data))throw error||new Error('Resposta inválida');
     if(!data.length){
-      listaHorarios.innerHTML='<p class="hint">Nenhum horário vinculado a este acesso.</p>'+contatoAgendamento();
+      listaHorarios.innerHTML='<p class="hint">Nenhum horário encontrado para este número neste acesso. Confira se é o mesmo WhatsApp informado no agendamento.</p>'+contatoAgendamento();
       return;
     }
     listaHorarios.innerHTML=data.map(linhaMeusHorarios).join('');
     for(const botao of listaHorarios.querySelectorAll('[data-agendamento]')){
       const agendamento=data.find(item=>item.id===botao.dataset.agendamento);
-      botao.onclick=()=>confirmarCancelamentoHorario(agendamento);
+      botao.onclick=()=>confirmarCancelamentoHorario(agendamento,chave,telefone);
     }
     areaLinkPessoal.hidden=false;
   }catch{
     if(consultaAtual!==versaoHorarios)return;
     listaHorarios.innerHTML='<p class="hint">Não foi possível carregar seus horários.</p><button class="btn" type="button" id="recarregarHorarios">Tentar novamente</button>';
-    document.getElementById('recarregarHorarios').onclick=carregarMeusHorarios;
+    document.getElementById('recarregarHorarios').onclick=()=>carregarMeusHorarios(telefone);
   }
 }
-function confirmarCancelamentoHorario(agendamento){
+function confirmarCancelamentoHorario(agendamento,chave,telefone){
   if(!agendamento?.pode_cancelar||cancelandoHorario)return;
-  agendamentoCancelar={id:agendamento.id,chave:lerChavePessoal()};
+  agendamentoCancelar={id:agendamento.id,chave,telefone};
   document.getElementById('detalheCancelar').textContent=textoHorario(agendamento);
   erroCancelar.textContent='';
   modalCancelar.showModal();
@@ -195,19 +220,20 @@ async function cancelarMeuHorario(event){
   event.preventDefault();
   if(cancelandoHorario||!agendamentoCancelar)return;
   cancelandoHorario=true;
+  const {id,chave,telefone}=agendamentoCancelar;
   const botoes=modalCancelar.querySelectorAll('button');
   botoes.forEach(botao=>{botao.disabled=true;});
   erroCancelar.textContent='';
   try{
     const {data,error}=await db.rpc('talento_cancelar_meu_horario',{
-      p_chave:agendamentoCancelar.chave,p_agendamento:agendamentoCancelar.id
+      p_chave:chave,p_agendamento:id,p_telefone:telefone
     });
     if(error)throw error;
     modalCancelar.close();
     avisoHorarios.textContent=data===true
       ?'Horário cancelado. O horário foi liberado na agenda.'
       :'Esse horário já não pode ser cancelado pelo link.';
-    await carregarMeusHorarios();
+    if(normalizarTelefone(telefoneHorarios.value)===telefone)await carregarMeusHorarios(telefone);
   }catch{
     erroCancelar.textContent='Não foi possível cancelar agora. Tente novamente.';
   }finally{
@@ -240,6 +266,13 @@ function abrirLinkPessoal(){
 abaAgendar.onclick=abrirAgendamento;
 abaHorarios.onclick=abrirMeusHorarios;
 document.getElementById('copiarLinkPessoal').onclick=copiarLinkPessoal;
+formConsultarHorarios.addEventListener('submit',consultarHorarios);
+telefoneHorarios.addEventListener('input',()=>{
+  versaoHorarios++;
+  avisoHorarios.textContent='';
+  listaHorarios.replaceChildren();
+  areaLinkPessoal.hidden=true;
+});
 formCancelar.addEventListener('submit',cancelarMeuHorario);
 modalCancelar.addEventListener('cancel',event=>{if(cancelandoHorario)event.preventDefault();});
 modalCancelar.addEventListener('close',()=>{agendamentoCancelar=null;});
@@ -365,7 +398,7 @@ async function buscarHorarios(){
 }
 function selecionarHora(h){dados.hora=h;etapa=3;render();}
 let salvando=false;
-async function confirmar(){if(salvando)return;dados.nome=document.getElementById('nome').value.trim();dados.telefone=document.getElementById('telefone').value.replace(/\D/g,'');if(dados.nome.length<3){aviso('Informe seu nome completo.');return;}if(!/^\d{10,11}$/.test(dados.telefone)){aviso('Informe um telefone válido com DDD.');return;}
+async function confirmar(){if(salvando)return;dados.nome=document.getElementById('nome').value.trim();dados.telefone=normalizarTelefone(document.getElementById('telefone').value);if(dados.nome.length<3){aviso('Informe seu nome completo.');return;}if(!/^\d{10,11}$/.test(dados.telefone)){aviso('Informe um telefone válido com DDD.');return;}
 if(!dados.hora||dados.data<hojeBR()){aviso('Escolha novamente um horário válido.');return;}
 salvando=true;document.getElementById('confirmar').disabled=true;aviso('Salvando seu agendamento...');
 const {inicio,fim}=horarioAgendado();
