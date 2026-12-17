@@ -354,6 +354,13 @@ async function consultarOcupacoes(data, profissionalId) {
 }
 async function consultarHorarioTrabalho(){
  const semana=new Date(dados.data+'T12:00:00-03:00').getUTCDay();
+ if(semana===1){
+   const {data,error}=await db.from('talento_segundas_especiais')
+     .select('ativo,inicio,fim').eq('data',dados.data)
+     .eq('profissional_id',dados.profissional.id).eq('ativo',true).maybeSingle();
+   if(error)throw error;
+   return data;
+ }
  const {data,error}=await db.rpc('talento_horario_publico',{p_profissional_id:dados.profissional.id,p_dia_semana:semana});
  if(error)throw error;
  return Array.isArray(data)?(data[0]||null):null;
@@ -374,7 +381,7 @@ async function buscarHorarios(){
     alvo.innerHTML='';aviso('Escolha uma data válida.');return;
   }
   const semana=new Date(dados.data+'T12:00:00-03:00').getUTCDay();
-  if(semana===0||semana===1){alvo.innerHTML='<p class="hint">Não atendemos domingo ou segunda-feira.</p>';return;}
+  if(semana===0){alvo.innerHTML='<p class="hint">Não atendemos aos domingos.</p>';return;}
   let ocupacoes,expediente;
   try { [ocupacoes,expediente]=await Promise.all([consultarOcupacoes(dados.data,dados.profissional.id),consultarHorarioTrabalho()]); }
   catch(e){
