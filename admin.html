@@ -164,7 +164,7 @@ main.content:has(> #view-agenda.active) {
     <div class="toolbar cash-day-toolbar">
       <div class="field"><label for="cashDate">Data do caixa</label><input type="date" id="cashDate"></div>
       <button type="button" class="btn alt" id="cashToday">Hoje</button>
-      <button type="button" class="btn alt" id="cashRefresh">Atualizar</button>
+      <button type="button" class="btn alt" id="cashRefresh">Atualizar</button><button type="button" class="btn" id="sellProduct">+ Vender produto</button>
     </div>
     <div class="cash-overview">
       <div class="cash-stat"><span>Quanto entrou</span><strong id="cashIncome">—</strong></div>
@@ -219,11 +219,11 @@ main.content:has(> #view-agenda.active) {
 <section id="view-gestao" class="view"><div class="panel"><h2>🗓 Gestão da agenda</h2><p class="notice">Bloqueios sincronizados com a agenda dos colaboradores.</p><form id="blockForm" class="cash-form"><div><label>Profissional</label><select id="blockProf" required></select></div><div><label>Início</label><input id="blockStart" type="datetime-local" required></div><div><label>Fim</label><input id="blockEnd" type="datetime-local" required></div><div><label>Motivo</label><input id="blockReason" maxlength="120" placeholder="Folga, almoço, compromisso"></div><button class="btn" type="submit">Bloquear horário</button></form><p id="blockMsg" class="notice"></p><h3>Bloqueios do dia da agenda</h3><div class="table-wrap"><table><thead><tr><th>Profissional</th><th>Início</th><th>Fim</th><th>Motivo</th><th>Ação</th></tr></thead><tbody id="blockRows"></tbody></table></div></div></section>
 <section id="view-pacotes" class="view"><div class="panel"><h2>🎟 Pacotes de clientes</h2><p class="notice">Cadastre pacotes e registre cada utilização. O cadastro não lança recebimento no Caixa automaticamente; registre o pagamento uma única vez pelo processo financeiro apropriado.</p><form id="pkgForm" class="cash-form"><div><label>Nome do cliente</label><input id="pkgClient" required maxlength="120" placeholder="Nome completo"></div><div><label>WhatsApp do cliente</label><input id="pkgPhone" required maxlength="30" placeholder="(19) 99999-9999"></div><div><label>Profissional</label><select id="pkgProf" required></select></div><div><label>Serviço</label><select id="pkgService" required></select></div><div><label>Quantidade de serviços</label><input id="pkgQty" type="number" min="1" max="200" step="1" required value="4"></div><div><label>Preço total do pacote (R$)</label><input id="pkgPrice" type="number" min="0" step="0.01" required></div><div><label>Validade</label><input id="pkgExpiry" type="date" required></div><button class="btn" type="submit" id="pkgSave">Cadastrar pacote</button></form><p id="pkgMsg" class="notice" role="status"></p><div class="toolbar" style="margin:18px 0"><div class="field"><label>Buscar cliente</label><input id="pkgSearch" placeholder="Nome ou telefone"></div><button class="btn alt" id="pkgRefresh" type="button">Atualizar pacotes</button></div><div class="table-wrap"><table><thead><tr><th>Cliente</th><th>Profissional / serviço</th><th>Validade</th><th>Utilizados / total</th><th>Preço</th><th>Situação</th><th>Ação</th></tr></thead><tbody id="pkgRows"></tbody></table></div><h3>Histórico de utilizações</h3><div class="table-wrap"><table><thead><tr><th>Data</th><th>Cliente</th><th>Profissional</th><th>Serviço</th></tr></thead><tbody id="pkgUses"></tbody></table></div></div></section>
 <section id="view-produtos" class="view"><div class="panel"><h2>📦 Produtos e estoque</h2><p class="notice">Cadastre o produto uma vez. Ao vender no recebimento, o estoque é descontado automaticamente.</p><form id="productForm" class="product-form"><div class="product-name"><label for="productName">Nome do produto</label><input id="productName" required maxlength="120" placeholder="Ex.: Pomada modeladora"></div><div><label for="productPrice">Preço (R$)</label><input id="productPrice" type="number" min="0.01" step="0.01" required></div><div><label for="productStock">Estoque (unidades)</label><input id="productStock" type="number" min="0" step="1" required></div><button id="productSave" class="btn" type="submit">Salvar produto</button></form><button id="productCancel" class="btn alt" type="button" style="display:none;margin-top:10px">Cancelar edição</button><p id="productMsg" class="notice" role="status"></p><div id="productList" class="product-list"></div></div>
-<div class="panel" style="margin-top:18px"><h2>🛒 Venda avulsa de produto</h2><p class="notice">Venda sem agendamento. O registro definitivo será liberado depois de configurar a operação segura no Supabase.</p>
+<div class="panel" id="avulsaPanel" style="margin-top:18px"><h2>Venda avulsa de produto</h2><p class="notice">Venda sem comanda. Ao confirmar, o valor entra no caixa de hoje e a quantidade sai do estoque.</p>
 <form id="avulsaForm" style="display:grid;gap:12px;max-width:650px">
 <div><label for="avulsaProduto">Produto</label><select id="avulsaProduto" required></select></div>
 <div class="toolbar"><div class="field"><label for="avulsaQuantidade">Quantidade</label><input id="avulsaQuantidade" type="number" min="1" step="1" value="1" required></div><div class="field"><label for="avulsaProfissional">Profissional que vendeu</label><select id="avulsaProfissional" required></select></div><div class="field"><label for="avulsaForma">Pagamento</label><select id="avulsaForma"><option value="pix">Pix transferência</option><option value="pix_maquina">Pix máquina</option><option value="dinheiro">Dinheiro</option><option value="debito">Débito</option><option value="credito">Crédito</option></select></div></div>
-<strong id="avulsaTotal">Total: R$ 0,00</strong><button class="btn" id="avulsaSalvar" type="submit" disabled>Confirmar venda (aguardando integração segura)</button><p id="avulsaMsg" class="notice" role="status">Primeiro vamos configurar o registro atômico no Supabase, para não duplicar caixa ou estoque.</p>
+<strong id="avulsaTotal">Total: R$ 0,00</strong><button class="btn" id="avulsaSalvar" type="submit">Confirmar venda</button><p id="avulsaMsg" class="notice" role="status"></p><button class="btn alt" type="button" id="goCash">Ver caixa de hoje</button>
 </form></div>
 <div class="panel" style="margin-top:18px"><h2>📋 Histórico de vendas de produtos</h2><div class="toolbar"><div class="field"><label for="avulsaInicio">De</label><input type="date" id="avulsaInicio"></div><div class="field"><label for="avulsaFim">Até</label><input type="date" id="avulsaFim"></div><button type="button" class="btn alt" id="avulsaConsultar">Consultar</button></div><p id="avulsaHistoricoMsg" class="notice"></p><div class="table-wrap"><table><thead><tr><th>Data</th><th>Produto</th><th>Quantidade</th><th>Profissional</th><th>Valor</th></tr></thead><tbody id="avulsaHistorico"></tbody></table></div></div></section>
 <section id="view-financeiro" class="view"><div class="panel"><h2>📅 Contas e despesas</h2><p class="notice">Controle de contas a pagar, separado do Caixa. Ao marcar como paga, a conta é registrada no histórico; a saída do caixa deve ser conciliada separadamente para evitar duplicidade.</p><form id="billForm" class="cash-form"><div><label>Descrição</label><input id="billName" required maxlength="160" placeholder="Aluguel, energia, fornecedor"></div><div><label>Valor (R$)</label><input id="billValue" type="number" min="0.01" step="0.01" required></div><div><label>Vencimento</label><input id="billDue" type="date" required></div><button class="btn" type="submit">Cadastrar conta</button></form><p id="billMsg" class="notice"></p><div class="table-wrap"><table><thead><tr><th>Conta</th><th>Valor</th><th>Vencimento</th><th>Situação</th><th>Ação</th></tr></thead><tbody id="billRows"></tbody></table></div></div></section>
@@ -691,20 +691,22 @@ async function loadCash(){
  $('cashSummary').replaceChildren();
  $('cashRows').replaceChildren();
  const range=localDayRange(day);
- const {data,error}=await db.from('caixa_movimentos').select('id,criado_em,tipo,agendamento_id,profissional_id,valor,forma,descricao,estornado').gte('criado_em',range.start).lte('criado_em',range.end).order('criado_em',{ascending:false});
+ const {data,error}=await db.from('caixa_movimentos').select('id,criado_em,tipo,agendamento_id,profissional_id,valor,forma,descricao,estornado,vendas_produtos(quantidade,preco_unitario,produtos(nome))').gte('criado_em',range.start).lte('criado_em',range.end).order('criado_em',{ascending:false});
  if(version!==cashLoadVersion)return;
  if(error){$('cashLoadMsg').textContent='Erro ao carregar caixa: '+error.message;return}
  $('cashLoadMsg').textContent='';
  const records=data||[],active=records.filter(x=>!x.estornado);
  const sum=type=>active.filter(x=>x.tipo===type).reduce((v,x)=>v+Number(x.valor),0);
  const payments=sum('pagamento'),expenses=sum('despesa'),advances=sum('vale');
+ const sold=x=>(x.vendas_produtos||[]).reduce((a,v)=>a+Math.round(Number(v.preco_unitario)*100)*Number(v.quantidade),0)/100;
+ const productTotal=active.filter(x=>x.tipo==='pagamento').reduce((a,x)=>a+sold(x),0);
  $('cashIncome').textContent=brl(payments);
- const renderSummary=(id)=>{const target=$(id);target.replaceChildren();for(const [name,val] of [['Recebimentos',payments],['Despesas',expenses],['Vales / retiradas',advances],['Saldo do dia',payments-expenses-advances]]){const item=document.createElement('div');item.className='cash-stat';const label=document.createElement('span');label.textContent=name;const strong=document.createElement('strong');strong.textContent=brl(val);item.append(label,strong);target.append(item)}for(const method of ['dinheiro','pix','pix_maquina','debito','credito']){const item=document.createElement('div');item.className='cash-stat';const label=document.createElement('span');label.textContent=({dinheiro:'Dinheiro',pix:'Pix transferência',pix_maquina:'Pix máquina',debito:'Débito',credito:'Crédito'})[method];const strong=document.createElement('strong');strong.textContent=brl(active.filter(x=>x.tipo==='pagamento'&&x.forma===method).reduce((v,x)=>v+Number(x.valor),0));item.append(label,strong);target.append(item)}};
+ const renderSummary=(id)=>{const target=$(id);target.replaceChildren();for(const [name,val] of [['Recebimentos',payments],['Produtos (já incluídos)',productTotal],['Despesas',expenses],['Vales / retiradas',advances],['Saldo do dia',payments-expenses-advances]]){const item=document.createElement('div');item.className='cash-stat';const label=document.createElement('span');label.textContent=name;const strong=document.createElement('strong');strong.textContent=brl(val);item.append(label,strong);target.append(item)}for(const method of ['dinheiro','pix','pix_maquina','debito','credito']){const item=document.createElement('div');item.className='cash-stat';const label=document.createElement('span');label.textContent=({dinheiro:'Dinheiro',pix:'Pix transferência',pix_maquina:'Pix máquina',debito:'Débito',credito:'Crédito'})[method];const strong=document.createElement('strong');strong.textContent=brl(active.filter(x=>x.tipo==='pagamento'&&x.forma===method).reduce((v,x)=>v+Number(x.valor),0));item.append(label,strong);target.append(item)}};
  renderSummary('cashSummary');if($('financeSummary'))renderSummary('financeSummary');await loadCashOpening(day,active,version);
  if(version!==cashLoadVersion)return;
  const body=$('cashRows');body.replaceChildren();if(!active.length){body.append(row(['Nenhum lançamento nesta data.','','','','','']));return}
- for(const item of active){const prof=state.professionals.find(p=>String(p.id)===String(item.profissional_id));const tr=row([localTime(item.criado_em),({pagamento:'Recebimento',vale:'Vale',despesa:'Despesa'})[item.tipo]+(item.estornado?' (estornado)':''),item.descricao+(prof?' — '+prof.nome:''),({pix:'Pix transferência',pix_maquina:'Pix máquina',dinheiro:'Dinheiro',debito:'Débito',credito:'Crédito'})[item.forma]||'—',(item.tipo==='pagamento'?'+ ':'− ')+brl(item.valor),'']);
- if(!item.estornado){const btn=document.createElement('button');btn.className='btn alt';btn.textContent='Estornar';btn.addEventListener('click',async()=>{if(!confirm('Estornar este lançamento? Ele ficará no histórico, mas sairá dos totais.'))return;btn.disabled=true;const {error}=await db.rpc('estornar_com_produtos',{p_movimento_id:item.id});if(error){alert('Erro ao estornar: '+error.message);btn.disabled=false;return}await loadCash();await loadPaymentMarks();renderAgenda(timeBounds(state.date))});tr.lastChild.append(btn)}body.append(tr)}
+ for(const item of active){const prof=state.professionals.find(p=>String(p.id)===String(item.profissional_id));const tr=row([localTime(item.criado_em),({pagamento:'Recebimento',vale:'Vale',despesa:'Despesa'})[item.tipo]+(item.estornado?' (estornado)':''),(item.descricao||'')+(item.vendas_produtos||[]).map(v=>' • '+v.quantidade+' × '+(v.produtos?.nome||'Produto')+' '+brl(v.quantidade*v.preco_unitario)).join('')+(prof?' — '+prof.nome:''),({pix:'Pix transferência',pix_maquina:'Pix máquina',dinheiro:'Dinheiro',debito:'Débito',credito:'Crédito'})[item.forma]||'—',(item.tipo==='pagamento'?'+ ':'− ')+brl(item.valor),'']);
+ if(!item.estornado){const btn=document.createElement('button');btn.className='btn alt';btn.textContent='Estornar';btn.addEventListener('click',async()=>{if(!confirm('Estornar este lançamento? Ele ficará no histórico, mas sairá dos totais.'))return;btn.disabled=true;const {error}=await db.rpc('estornar_com_produtos',{p_movimento_id:item.id});if(error){alert('Erro ao estornar: '+error.message);btn.disabled=false;return}await loadCash();await loadProducts();await loadPaymentMarks();renderAgenda(timeBounds(state.date))});tr.lastChild.append(btn)}body.append(tr)}
 }
 function updateCashType(){const isVale=$('cashType').value==='vale';$('cashProfField').style.display=isVale?'':'none';$('cashProf').required=isVale}
 $('cashType').addEventListener('change',updateCashType);
@@ -898,22 +900,45 @@ function refreshAvulsaOptions(){
 }
 function refreshAvulsaTotal(){const p=state.products.find(p=>p.id===$('avulsaProduto').value),q=Number($('avulsaQuantidade').value)||0;
  $('avulsaTotal').textContent='Total: '+brl(p&&q>0?p.preco_venda*q:0);
- $('avulsaMsg').textContent=p&&q>p.estoque?'Estoque insuficiente. Atualize a quantidade cadastrada antes de vender.':'O registro de venda será habilitado após configurar uma operação segura no Supabase.';
+ $('avulsaMsg').textContent=p&&q>p.estoque?'Estoque insuficiente. Atualize a quantidade cadastrada antes de vender.':'';
 }
 $('avulsaProduto').addEventListener('change',refreshAvulsaTotal);
 $('avulsaQuantidade').addEventListener('input',refreshAvulsaTotal);
-$('avulsaForm').addEventListener('submit',e=>{e.preventDefault();$('avulsaMsg').textContent='Ainda não habilitado: precisamos criar e testar a função segura no Supabase antes de confirmar vendas.'});
+$('sellProduct').onclick=()=>{showView('produtos');$('avulsaPanel').scrollIntoView({block:'start'});$('avulsaProduto').focus()};
+$('goCash').onclick=()=>{$('cashDate').value=today();showView('caixa')};
+let selling=false, saleAttempt=null;
+$('avulsaForm').addEventListener('submit',async e=>{
+ e.preventDefault();if(selling)return;
+ const product=state.products.find(p=>p.id===$('avulsaProduto').value),qty=Number($('avulsaQuantidade').value),person=$('avulsaProfissional').value,method=$('avulsaForma').value;
+ const msg=$('avulsaMsg'),btn=$('avulsaSalvar');
+ if(!product?.ativo||!person||!Number.isSafeInteger(qty)||qty<1||qty>product.estoque||!(product.preco_venda>0)){msg.textContent='Confira o produto, o estoque, a quantidade e o profissional.';return}
+ const args={p_produto:product.id,p_profissional:person,p_qtd:qty,p_preco:product.preco_venda,p_forma:method};
+ const sig=JSON.stringify(args);
+ if(saleAttempt?.sig!==sig)saleAttempt={sig,key:crypto.randomUUID()};
+ selling=btn.disabled=true;msg.textContent='Registrando venda…';
+ let saved=false;
+ try{
+  const {error}=await db.rpc('talento_venda_avulsa',{...args,p_chave:saleAttempt.key});
+  if(error){msg.textContent=error.code?'Confira a venda: '+error.message:'Conexão interrompida. Confira o caixa antes de tentar novamente.';return}
+  saved=true;saleAttempt=null;
+  $('avulsaProduto').value='';$('avulsaQuantidade').value='1';
+  $('cashDate').value=today();$('avulsaFim').value=today();if($('avulsaInicio').value>today())$('avulsaInicio').value=today();
+  await Promise.all([loadProducts(),loadCash(),loadAvulsaHistory()]);
+  msg.textContent='Venda registrada no caixa de hoje • '+brl(product.preco_venda*qty);
+ }catch(err){msg.textContent=saved?'Venda registrada. Atualize a página para ver o saldo.':'Confira o caixa antes de tentar novamente.'}
+ finally{selling=btn.disabled=false}
+});
 $('avulsaInicio').value=today().slice(0,8)+'01';$('avulsaFim').value=today();
 $('avulsaConsultar').addEventListener('click',loadAvulsaHistory);
 async function loadAvulsaHistory(){
  const body=$('avulsaHistorico'),msg=$('avulsaHistoricoMsg');body.replaceChildren();msg.textContent='Consultando...';
  const start=$('avulsaInicio').value,end=$('avulsaFim').value;
  if(!start||!end||start>end){msg.textContent='Escolha um período válido.';return}
- const {data,error}=await db.from('vendas_produtos').select('produto_id,profissional_id,quantidade,preco_unitario,criado_em,movimento_id').gte('criado_em',start+'T00:00:00-03:00').lte('criado_em',end+'T23:59:59-03:00').order('criado_em',{ascending:false}).limit(1000);
+ const {data,error}=await db.from('vendas_produtos').select('produto_id,profissional_id,quantidade,preco_unitario,criado_em,movimento_id,caixa_movimentos(estornado)').gte('criado_em',start+'T00:00:00-03:00').lte('criado_em',end+'T23:59:59-03:00').order('criado_em',{ascending:false}).limit(1000);
  if(error){msg.textContent='Não foi possível consultar as vendas: '+error.message;return}
  const items=data||[];msg.textContent=items.length?`${items.length} registro(s) encontrado(s).`:'Nenhuma venda detalhada registrada neste período.';
  for(const v of items){const p=state.products.find(p=>p.id===v.produto_id),prof=(state.professionals||[]).find(p=>String(p.id)===String(v.profissional_id));const tr=document.createElement('tr');
- for(const value of [new Date(v.criado_em).toLocaleString('pt-BR'),p?.nome||'Produto não identificado',v.quantidade,prof?.nome||'Não identificado',brl(Number(v.quantidade)*Number(v.preco_unitario))]){const td=document.createElement('td');td.textContent=value;tr.append(td)}body.append(tr)}
+ for(const value of [new Date(v.criado_em).toLocaleString('pt-BR'),(p?.nome||'Produto não identificado')+(v.caixa_movimentos?.estornado?' (estornada)':''),v.quantidade,prof?.nome||'Não identificado',brl(Number(v.quantidade)*Number(v.preco_unitario))]){const td=document.createElement('td');td.textContent=value;tr.append(td)}body.append(tr)}
 }
 // Comissões reais: a view já exclui pagamentos estornados.
 $('comInicio').value=today().slice(0,8)+'01';
