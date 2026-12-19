@@ -1044,7 +1044,7 @@ async function loadRealCommissions(){
  const agenda=$('comBase').value==='agenda';
  const until=new Date(Date.parse(end+'T00:00:00-03:00')+86400000).toISOString();
  const period=(q,k='criado_em')=>q.gte(k,start).lt(k,until);
- const payments=()=>db.from('resumo_comissoes').select('movimento_id,profissional_id,total_produtos,total_servicos,comissao_servicos,comissao_produtos,comissao_total');
+ const payments=()=>db.from('resumo_comissoes').select('movimento_id,profissional_id,total_recebido,total_produtos,total_servicos,comissao_servicos,comissao_produtos,comissao_total');
  const comm={data:[]},adv={};
  try{
   if(agenda){
@@ -1069,7 +1069,7 @@ async function loadRealCommissions(){
   const card=document.createElement('div');card.className='person';
   const title=document.createElement('h3');title.textContent=p.nome;card.append(title);
   const details=document.createElement('div');details.style.lineHeight='1.9';
-  details.textContent='Serviços recebidos: '+brl(sum('total_servicos'))+'\nProdutos vendidos: '+brl(sum('total_produtos'))+'\nComissão serviços ('+(owner?100:50)+'%): '+brl(services)+'\nComissão produtos (10%): '+brl(sum('comissao_produtos'))+'\nComissão total: '+brl(total)+'\nVales registrados no período: '+brl(vale);
+  details.textContent='Total bruto (serviços + produtos): '+brl(sum('total_recebido'))+'\nServiços: '+brl(sum('total_servicos'))+'\nProdutos vendidos: '+brl(sum('total_produtos'))+'\nComissão serviços ('+(owner?100:50)+'%): '+brl(services)+'\nComissão produtos (10%): '+brl(sum('comissao_produtos'))+'\nComissão total: '+brl(total)+'\nVales registrados no período: '+brl(vale);
   details.style.whiteSpace='pre-line';card.append(details);
   const label=document.createElement('label');label.textContent='Desconto de vales (R$) — ajuste se já foi descontado';label.style.marginTop='12px';
   const input=document.createElement('input');input.type='number';input.min='0';input.step='0.01';input.value=vale.toFixed(2);
