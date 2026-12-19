@@ -1370,31 +1370,37 @@ function confirmarComFoto(b,phone,mensagem,url){
  <div style="display:grid;gap:8px">
  <small role="status">Preparando foto…</small>
  <button disabled style="background:#137347;color:white;border:0;border-radius:8px;padding:10px;font-weight:bold">Copiar foto e abrir WhatsApp Web</button>
+ <button disabled style="display:none;background:#137347;color:white;border:0;border-radius:8px;padding:12px;font-weight:bold">Compartilhar confirmação em uma imagem</button>
  <button disabled>Compartilhar foto e mensagem</button>
  <button>Copiar mensagem</button>
  <a style="color:white;text-align:center;padding:8px" download="aviso-talento.webp">Baixar foto</a>
  <button>Abrir WhatsApp com o texto</button>
  <button>Voltar</button></div>`;
- const [web,send,copy,chat,close]=box.querySelectorAll('button');
+ const [web,card,send,copy,chat,close]=box.querySelectorAll('button');
  const img=box.querySelector('img'),link=box.querySelector('a'),area=box.querySelector('textarea'),note=box.querySelector('small');
  box.querySelector('p').textContent=(b.cliente_nome||'Cliente')+' • +'+phone;
  area.value=mensagem;
- const desktop=window.matchMedia('(pointer:fine)').matches;
+ const desktop=window.matchMedia('(pointer:fine)').matches && !/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+ if(!desktop){
+   web.remove();
+   for(const btn of box.querySelectorAll('button'))btn.style.minHeight='42px';
+   send.textContent='Compartilhar foto com legenda';
+ }
  const hint='No WhatsApp Web, espere o texto aparecer e pressione Ctrl+V para colar a foto. Confira a legenda antes de enviar.';
  const manual='Baixe a foto, abra o WhatsApp com o texto e anexe a foto na conversa.';
  let objectUrl;
  box.onclose=()=>{if(objectUrl)URL.revokeObjectURL(objectUrl);box.remove()};
  close.onclick=()=>box.close();
- chat.onclick=()=>window.location.assign(url);
+ chat.onclick=()=>window.location.assign(/Android/i.test(navigator.userAgent)?'whatsapp://send?phone='+phone+'&text='+encodeURIComponent(mensagem):url);
  copy.onclick=async()=>{try{await navigator.clipboard.writeText(mensagem);note.textContent='Mensagem copiada. Cole na legenda se necessário.'}catch{area.select();note.textContent='Copie o texto selecionado.'}};
  img.onerror=()=>{note.textContent=manual};
  img.onload=()=>{
  const canvas=document.createElement('canvas');
  canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
  canvas.getContext('2d').drawImage(img,0,0);
- const canCopy=!!(navigator.clipboard?.write && window.ClipboardItem);
+ const canCopy=desktop && !!(navigator.clipboard?.write && window.ClipboardItem);
  if(!canCopy)web.style.display='none';
- if(!desktop)web.style.order='1';
+
  if(canCopy)canvas.toBlob(png=>{
    if(!box.open||!png)return;
    web.disabled=false;
@@ -1409,18 +1415,58 @@ function confirmarComFoto(b,phone,mensagem,url){
      finally{web.disabled=false}
    };
  },'image/png');
- canvas.toBlob(blob=>{
- if(!box.open)return;
- if(!blob){note.textContent=manual;return}
- objectUrl=URL.createObjectURL(blob);link.href=objectUrl;link.download='aviso-talento.jpg';
- const data={files:[new File([blob],link.download,{type:'image/jpeg'})],text:mensagem};
- if(!navigator.share||!navigator.canShare?.(data)){send.hidden=true;send.style.display='none';note.textContent=canCopy?hint:manual;return}
- note.textContent=desktop&&canCopy?hint:'Escolha o WhatsApp e o contato acima. Confira a legenda antes de enviar. Se faltar, use Copiar mensagem.';
- send.disabled=false;
- send.onclick=async()=>{
- try{await navigator.share(data);note.textContent='Confira no WhatsApp se a foto e a mensagem foram enviadas.'}
- catch(e){note.textContent=canCopy?'Compartilhamento interrompido. Use “Copiar foto e abrir WhatsApp Web”. '+hint:manual}
+ const ready=data=>typeof navigator.share==='function' && (!navigator.canShare||navigator.canShare(data));
+ const file=blob=>new File([blob],'confirmacao-talento.jpg',{type:'image/jpeg'});
+ const save=blob=>{
+   objectUrl=URL.createObjectURL(blob);link.href=objectUrl;link.download='confirmacao-talento.jpg';
  };
+ const choose='Escolha WhatsApp ou WhatsApp Business e confira o contato antes de enviar.';
+ const fallback='Toque em Baixar confirmação e anexe a imagem na conversa do cliente pelo WhatsApp.';
+ function enable(btn,data,fail){
+   if(!ready(data)){btn.style.display='none';return false}
+   btn.style.display='block';btn.disabled=false;
+   btn.onclick=async()=>{
+     try{await navigator.share(data);note.textContent='Confira o envio na conversa do WhatsApp.'}
+     catch(e){note.textContent=fail();note.scrollIntoView({block:'nearest'})}
+   };
+   return true;
+ }
+ if(!desktop){
+   const full=document.createElement('canvas');
+   full.width=canvas.width;
+   const ctx=full.getContext('2d'), font='bold 38px sans-serif', lines=[];
+   ctx.font=font;
+   for(const row of mensagem.split('\n').filter(x=>x.trim())){
+     let line='';
+     for(const word of row.trim().split(/\s+/)){
+       const next=line?line+' '+word:word;
+       if(line && ctx.measureText(next).width>full.width-80){lines.push(line);line=word}
+       else line=next;
+     }
+     lines.push(line);
+   }
+   const top=lines.length*54+64;
+   full.height=canvas.height+top;
+   ctx.fillStyle='#000';ctx.fillRect(0,0,full.width,full.height);
+   ctx.font=font;ctx.fillStyle='#fff';
+   lines.forEach((line,n)=>ctx.fillText(line,40,58+n*54,full.width-80));
+   ctx.fillStyle='#e00000';ctx.fillRect(0,top-5,full.width,5);
+   ctx.drawImage(canvas,0,top);
+   full.toBlob(blob=>{
+     if(!box.open)return;
+     if(!blob){note.textContent=manual;return}
+     save(blob);link.textContent='Baixar confirmação';
+     img.onload=null;img.src=objectUrl;
+     note.textContent=enable(card,{files:[file(blob)]},()=>fallback)
+       ?'O horário e o aviso estão na mesma imagem. '+choose:fallback;
+   },'image/jpeg',0.93);
+ }
+ canvas.toBlob(blob=>{
+   if(!box.open||!blob)return;
+   if(desktop)save(blob);
+   const available=enable(send,{files:[file(blob)],text:mensagem},()=>desktop?(canCopy?hint:manual):
+     (!card.disabled?'Toque em Compartilhar confirmação em uma imagem.':fallback));
+   if(desktop)note.textContent=canCopy?hint:(available?choose:manual);
  },'image/jpeg',0.94);
  };
  document.body.append(box);box.showModal();
