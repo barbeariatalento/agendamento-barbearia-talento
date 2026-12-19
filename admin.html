@@ -1369,15 +1369,18 @@ function confirmarComFoto(b,phone,mensagem,url){
  <textarea readonly aria-label="Mensagem" style="width:100%;height:14vh;margin:10px 0;box-sizing:border-box"></textarea>
  <div style="display:grid;gap:8px">
  <small role="status">Preparando foto…</small>
+ <button disabled style="background:#137347;color:white;border:0;border-radius:8px;padding:10px;font-weight:bold">Copiar foto e abrir WhatsApp Web</button>
  <button disabled>Compartilhar foto e mensagem</button>
  <button>Copiar mensagem</button>
  <a style="color:white;text-align:center;padding:8px" download="aviso-talento.webp">Baixar foto</a>
  <button>Abrir WhatsApp com o texto</button>
  <button>Voltar</button></div>`;
- const [send,copy,chat,close]=box.querySelectorAll('button');
+ const [web,send,copy,chat,close]=box.querySelectorAll('button');
  const img=box.querySelector('img'),link=box.querySelector('a'),area=box.querySelector('textarea'),note=box.querySelector('small');
  box.querySelector('p').textContent=(b.cliente_nome||'Cliente')+' • +'+phone;
  area.value=mensagem;
+ const desktop=window.matchMedia('(pointer:fine)').matches;
+ const hint='No WhatsApp Web, espere o texto aparecer e pressione Ctrl+V para colar a foto. Confira a legenda antes de enviar.';
  const manual='Baixe a foto, abra o WhatsApp com o texto e anexe a foto na conversa.';
  let objectUrl;
  box.onclose=()=>{if(objectUrl)URL.revokeObjectURL(objectUrl);box.remove()};
@@ -1389,17 +1392,34 @@ function confirmarComFoto(b,phone,mensagem,url){
  const canvas=document.createElement('canvas');
  canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
  canvas.getContext('2d').drawImage(img,0,0);
+ const canCopy=!!(navigator.clipboard?.write && window.ClipboardItem);
+ if(!canCopy)web.style.display='none';
+ if(!desktop)web.style.order='1';
+ if(canCopy)canvas.toBlob(png=>{
+   if(!box.open||!png)return;
+   web.disabled=false;
+   web.onclick=async()=>{
+     web.disabled=true;
+     try{
+       await navigator.clipboard.write([new ClipboardItem({'image/png':png})]);
+       if(!box.open)return;
+       note.textContent='Foto copiada. '+hint;
+       window.location.assign('https://web.whatsapp.com/send?phone='+phone+'&text='+encodeURIComponent(mensagem));
+     }catch{note.textContent='Não foi possível copiar a foto. '+manual}
+     finally{web.disabled=false}
+   };
+ },'image/png');
  canvas.toBlob(blob=>{
  if(!box.open)return;
  if(!blob){note.textContent=manual;return}
  objectUrl=URL.createObjectURL(blob);link.href=objectUrl;link.download='aviso-talento.jpg';
  const data={files:[new File([blob],link.download,{type:'image/jpeg'})],text:mensagem};
- if(!navigator.share||!navigator.canShare?.(data)){send.hidden=true;send.style.display='none';note.textContent=manual;return}
- note.textContent='Escolha o WhatsApp e o contato acima. Confira a legenda antes de enviar. Se faltar, use Copiar mensagem.';
+ if(!navigator.share||!navigator.canShare?.(data)){send.hidden=true;send.style.display='none';note.textContent=canCopy?hint:manual;return}
+ note.textContent=desktop&&canCopy?hint:'Escolha o WhatsApp e o contato acima. Confira a legenda antes de enviar. Se faltar, use Copiar mensagem.';
  send.disabled=false;
  send.onclick=async()=>{
  try{await navigator.share(data);note.textContent='Confira no WhatsApp se a foto e a mensagem foram enviadas.'}
- catch(e){note.textContent=e.name==='AbortError'?'Compartilhamento cancelado.':manual}
+ catch(e){note.textContent=canCopy?'Compartilhamento interrompido. Use “Copiar foto e abrir WhatsApp Web”. '+hint:manual}
  };
  },'image/jpeg',0.94);
  };
