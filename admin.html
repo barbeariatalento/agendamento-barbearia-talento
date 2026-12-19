@@ -1382,9 +1382,13 @@ function confirmarComFoto(b,phone,mensagem,url){
  area.value=mensagem;
  const desktop=window.matchMedia('(pointer:fine)').matches && !/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
  if(!desktop){
-   web.remove();
-   for(const btn of box.querySelectorAll('button'))btn.style.minHeight='42px';
-   send.textContent='Compartilhar foto com legenda';
+   for(const el of [web,send,copy,chat,area,link])el.remove();
+   box.querySelector('strong').textContent='Confirmação';
+   close.textContent='×';close.setAttribute('aria-label','Fechar');
+   close.style.cssText='position:absolute;right:6px;top:5px;background:transparent;color:white;border:0;font-size:26px;width:40px;height:40px';
+   box.querySelector('p').style.overflowWrap='anywhere';
+   img.style.cssText='display:block;max-width:100%;height:48vh;object-fit:contain;margin:0 auto 12px';
+   card.textContent='Enviar';card.style.display='block';card.style.fontSize='17px';
  }
  const hint='No WhatsApp Web, espere o texto aparecer e pressione Ctrl+V para colar a foto. Confira a legenda antes de enviar.';
  const manual='Baixe a foto, abra o WhatsApp com o texto e anexe a foto na conversa.';
@@ -1393,7 +1397,7 @@ function confirmarComFoto(b,phone,mensagem,url){
  close.onclick=()=>box.close();
  chat.onclick=()=>window.location.assign(/Android/i.test(navigator.userAgent)?'whatsapp://send?phone='+phone+'&text='+encodeURIComponent(mensagem):url);
  copy.onclick=async()=>{try{await navigator.clipboard.writeText(mensagem);note.textContent='Mensagem copiada. Cole na legenda se necessário.'}catch{area.select();note.textContent='Copie o texto selecionado.'}};
- img.onerror=()=>{note.textContent=manual};
+ img.onerror=()=>{if(desktop)note.textContent=manual;else{note.textContent='Foto indisponível. Enviar apenas texto.';card.disabled=false;card.onclick=chat.onclick}};
  img.onload=()=>{
  const canvas=document.createElement('canvas');
  canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
@@ -1421,7 +1425,11 @@ function confirmarComFoto(b,phone,mensagem,url){
    objectUrl=URL.createObjectURL(blob);link.href=objectUrl;link.download='confirmacao-talento.jpg';
  };
  const choose='Escolha WhatsApp ou WhatsApp Business e confira o contato antes de enviar.';
- const fallback='Toque em Baixar confirmação e anexe a imagem na conversa do cliente pelo WhatsApp.';
+ const fallback='Não foi possível compartilhar. Toque em Enviar para salvar a imagem e anexá-la no WhatsApp.';
+ function downloadOnly(){
+   card.style.display='block';card.disabled=false;card.onclick=()=>link.click();
+   note.textContent=fallback;
+ }
  function enable(btn,data,fail){
    if(!ready(data)){btn.style.display='none';return false}
    btn.style.display='block';btn.disabled=false;
@@ -1454,13 +1462,19 @@ function confirmarComFoto(b,phone,mensagem,url){
    ctx.drawImage(canvas,0,top);
    full.toBlob(blob=>{
      if(!box.open)return;
-     if(!blob){note.textContent=manual;return}
+     if(!blob){img.onerror();return}
      save(blob);link.textContent='Baixar confirmação';
      img.onload=null;img.src=objectUrl;
-     note.textContent=enable(card,{files:[file(blob)]},()=>fallback)
-       ?'O horário e o aviso estão na mesma imagem. '+choose:fallback;
+     const data={files:[file(blob)]};
+     if(!ready(data)){downloadOnly();return}
+     card.disabled=false;note.textContent='';
+     card.onclick=async()=>{
+       try{await navigator.share(data);if(box.open)box.close()}
+       catch(e){if(e.name!=='AbortError')downloadOnly()}
+     };
    },'image/jpeg',0.93);
  }
+ if(!desktop)return;
  canvas.toBlob(blob=>{
    if(!box.open||!blob)return;
    if(desktop)save(blob);
